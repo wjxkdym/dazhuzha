@@ -19,12 +19,21 @@ check('Dazhuzha brand is shown', '大猪扎' in request('index.html').decode('ut
 check('brand logo is served',request('dazhuzha-logo.png')[:8]==b'\x89PNG\r\n\x1a\n')
 check('brand icon is served',request('dazhuzha-icon.png')[:8]==b'\x89PNG\r\n\x1a\n')
 check('1415 cards, 1398 selectable',len([x for x in items if x['module']=='cards'])==1415 and len(cards)==1398)
-check('1977 unique catalog controls',len(items)==len({i['id'] for i in items})==1977)
+check('1986 unique catalog controls',len(items)==len({i['id'] for i in items})==1986)
 updated=json.loads((ROOT/'docs/card-update-1.2.0.json').read_text('utf-8'))['cards']
 for update in updated:
     item=next(x for x in cards if x['id']=='cards:'+update['id'])
     for kind in ('original','pig'):
         check('updated card '+update['id']+' '+kind,request('previews/'+item['parts'][0][kind])[:4]==b'RIFF')
+encounters=json.loads((ROOT/'docs/encounter-update-1.2.0.json').read_text('utf-8'))['records']
+check('242 events and 136 monsters',sum(x['module']=='events' for x in items)==242 and sum(x['module']=='monsters' for x in items)==136)
+for encounter in encounters:
+    key=encounter['category']+'s:'+encounter['assetName']
+    item=next(x for x in items if x['id']==key)
+    for kind in ('original','pig'):
+        check('updated encounter '+key+' '+kind,request('previews/'+item['parts'][0][kind])[:4]==b'RIFF')
+    choice=copy.deepcopy(defaults);choice['items'][key]=False
+    check('individual encounter can be disabled '+key,request('api/validate',choice)['items']=={key:False})
 heroes=[x for x in items if x['module']=='heroes']
 check('176 distinct hero skin controls',len(heroes)==176)
 ready=[x for x in heroes if x['available']]

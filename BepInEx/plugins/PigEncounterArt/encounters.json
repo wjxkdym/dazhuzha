@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "version": "0.9.0",
+  "version": "1.2.0",
   "complete": true,
-  "expectedArtworkCount": 375,
+  "expectedArtworkCount": 384,
   "artworks": [
     {
       "assetName": "ENC_Event_UFOCrashSite_QuestData",
@@ -8620,6 +8620,213 @@
       "sourceSprite": null,
       "role": "background",
       "pixelsPerUnit": 256,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "assetName": "Monster_Bananniboss_CombatData",
+      "ownerAssetName": "Monster_Bananniboss_CombatData",
+      "category": "monster",
+      "artKeys": [
+        "6fae3f36b9394f9cbad6d0cae9205123"
+      ],
+      "file": "Monster_Bananniboss_CombatData__pig.png",
+      "sha256": "e15783fc0ce2ff1fcb39a4dcef953ea2d950bc6a48911f251b5cb1ea8bfb2d48",
+      "sourceTexture": "ENC_Monster_Bananniboss_Char",
+      "sourceSprite": "ENC_Monster_Bananniboss_Char",
+      "role": "portrait",
+      "pixelsPerUnit": 333.56646706586827,
+      "pivot": [
+        0.5151987890248212,
+        0.5045077309495841
+      ],
+      "previewScale": 0.9398426729090074,
+      "previewOrigin": [
+        0.015794193043428273,
+        0.02584210564108458
+      ]
+    },
+    {
+      "assetName": "Event_SpecialtyShops_QuestData1",
+      "ownerAssetName": "Event_SpecialtyShops_QuestData1",
+      "category": "event",
+      "artKeys": [
+        "b4726ca1062394d3a9d0f54d31f374f3"
+      ],
+      "file": "Event_SpecialtyShops_QuestData__pig.png",
+      "sha256": "c9f53b054441c8612da17cc1a9a1453ef16a4b5172a1874a888cab976fffaf0b",
+      "sourceTexture": "ENC_Event_SpecialtyShops_BG",
+      "sourceSprite": null,
+      "role": "background",
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "assetName": "Event_ExploreTinyWorld_QuestData",
+      "ownerAssetName": "Event_ExploreTinyWorld_QuestData",
+      "category": "event",
+      "artKeys": [
+        "fe5357605f1049cca48b4e409effef4d"
+      ],
+      "file": "Event_ExploreTinyWorld_QuestData__pig.png",
+      "sha256": "bb0634eb5bdc3d1ff23938c3f25f1bfabab2d6147139abc02e35f71c206eba67",
+      "sourceTexture": "ENC_Event_ExploreTinyWorld_Char",
+      "sourceSprite": "ENC_Event_ExploreTinyWorld_Char",
+      "role": "portrait",
+      "pixelsPerUnit": 321.5609756097561,
+      "pivot": [
+        0.4785175244096938,
+        0.5052417629439453
+      ],
+      "previewScale": 0.9749317354368932,
+      "previewOrigin": [
+        0.0334780794902913,
+        0.007423771237864085
+      ]
+    },
+    {
+      "assetName": "Merchant_Sprout_MerchantData",
+      "ownerAssetName": "Merchant_Sprout_MerchantData",
+      "category": "event",
+      "artKeys": [
+        "35461df1ad94452f91f97971b00c137a"
+      ],
+      "file": "Merchant_Sprout_MerchantData__pig.png",
+      "sha256": "3c7090d4a810ecb2de9ad055f11b0b81785da02d6ce4e02d61cbab5e58e5dd96",
+      "sourceTexture": "ENC_Merchant_Sprout_Char",
+      "sourceSprite": "ENC_Merchant_Sprout_Char",
+      "role": "portrait",
+      "pixelsPerUnit": 320.6736842105263,
+      "pivot": [
+        0.5148157475027281,
+        0.5095987576596995
+      ],
+      "previewScale": 0.9776293329831933,
+      "previewOrigin": [
+        -0.003298975840336227,
+        0.001801306460084029
+      ]
+    },
+    {
+      "assetName": "Event_WhereAmI_QuestData",
+      "ownerAssetName": "Event_WhereAmI_QuestData",
+      "category": "event",
+      "artKeys": [
+        "d0ec7fff52c347e088761f9a5af7e4c6"
+      ],
+      "file": "Event_WhereAmI_QuestData__pig.png",
+      "sha256": "5f00c1249906d7a81921340368970fe5b679261bccf4d08adce5260c63705848",
+      "sourceTexture": "ENC_Event_WhereAmI_Char",
+      "sourceSprite": "ENC_Event_WhereAmI_Char",
+      "role": "portrait",
+      "pixelsPerUnit": 341.1348837209302,
+      "pivot": [
+        0.4989373539557138,
+        0.4976252735432662
+      ],
+      "previewScale": 0.9189913285340314,
+      "previewOrigin": [
+        0.04148089823298429,
+        0.04268668875436299
+      ]
+    },
+    {
+      "assetName": "Monster_BarnacleBigwig_CombatData",
+      "ownerAssetName": "Monster_BarnacleBigwig_CombatData",
+      "category": "monster",
+      "artKeys": [
+        "978ad7d6f8504f4f802467a00a008475"
+      ],
+      "file": "Monster_BarnacleBigwig_CombatData__pig.png",
+      "sha256": "5a4df76f82215d96a996ad845ffb21f79220907164d0a7f0852fc57b7726de43",
+      "sourceTexture": "ENC_Monster_BarnacleBigwig_Char",
+      "sourceSprite": "ENC_Monster_BarnacleBigwig_Char",
+      "role": "portrait",
+      "pixelsPerUnit": 335.84826132771343,
+      "pivot": [
+        0.538584222794749,
+        0.512334817309583
+      ],
+      "previewScale": 0.933457266566265,
+      "previewOrigin": [
+        -0.002745356425702783,
+        0.02175734186746986
+      ]
+    },
+    {
+      "assetName": "Event_BurningLibrary_QuestData",
+      "ownerAssetName": "Event_BurningLibrary_QuestData",
+      "category": "event",
+      "artKeys": [
+        "8db9a19c11a1f454a8226ddbdb5573c8"
+      ],
+      "file": "Event_BurningLibrary_QuestData__pig.png",
+      "sha256": "664503625503f4a658a1aab9a1b64df3405e028ea7f24239bc170bebfd3ed601",
+      "sourceTexture": "ENC_Event_BurningLibrary_BG",
+      "sourceSprite": null,
+      "role": "background",
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "assetName": "Event_SpecialtyShops_QuestData",
+      "ownerAssetName": "Event_SpecialtyShops_QuestData",
+      "category": "event",
+      "artKeys": [
+        "5cfc8b40bc90bcc428aef2c6c024d3ff"
+      ],
+      "file": "Event_SpecialtyShops_QuestData__pig.png",
+      "sha256": "c9f53b054441c8612da17cc1a9a1453ef16a4b5172a1874a888cab976fffaf0b",
+      "sourceTexture": "ENC_Event_SpecialtyShops_BG",
+      "sourceSprite": null,
+      "role": "background",
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ]
+    },
+    {
+      "assetName": "Event_EthergyOutlet_QuestData",
+      "ownerAssetName": "Event_EthergyOutlet_QuestData",
+      "category": "event",
+      "artKeys": [
+        "229c8b96be5f49e68161267b023814ac"
+      ],
+      "file": "Event_EthergyOutlet_QuestData__pig.png",
+      "sha256": "d95cfb67c6bef459e2e0d19dc8efceaf9c877c9c2a5bbec085e73c9dcdc0ae58",
+      "sourceTexture": "ENC_Event_EthergyOutlet_BG",
+      "sourceSprite": null,
+      "role": "background",
+      "pixelsPerUnit": 313.5,
       "pivot": [
         0.5,
         0.5

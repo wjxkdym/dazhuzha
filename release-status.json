@@ -5,8 +5,8 @@
     "total": 176,
     "images": 352
   },
-  "events": 235,
-  "monsters": 134,
+  "events": 242,
+  "monsters": 136,
   "storage": 1,
   "mainMenuGroups": 16,
   "version": "1.2.0",
@@ -17,7 +17,7 @@
     "added": 22,
     "redrawnChangedOriginals": 2
   },
-  "catalogControls": 1977,
+  "catalogControls": 1986,
   "inGameVisualVerified": false,
   "previousReleaseVerification": {
     "version": "1.1.0-preview.2-lossless",
@@ -58,11 +58,26 @@
     "all22NewCardsPresent": true
   },
   "checks": {
-    "configuratorApi": 427,
+    "configuratorApi": 455,
     "configuration": 38,
     "skinIndex": 8,
     "clientInterfaces": 16,
     "installerPerPowerShell": 15
   },
-  "inGameStartupVerified": true
+  "inGameStartupVerified": true,
+  "encounterUpdate": {
+    "events": 7,
+    "monsters": 2,
+    "uniqueImages": 8,
+    "coveredEncounterRecords": 18,
+    "auditedEncounterRecords": 758,
+    "unmappedAfterUpdate": 0
+  },
+  "inGameVisualVerification": {
+    "buildId": "26443971",
+    "lobby": true,
+    "encyclopediaCardGrid": true,
+    "cardPreview": true,
+    "scope": "Lobby and encyclopedia only; no match entered. Newly added encounter scenes checked against extracted originals, not exercised in a live encounter."
+  }
 }

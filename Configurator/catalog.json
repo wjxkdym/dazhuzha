@@ -32789,6 +32789,150 @@
           "pig": "4eb3a35ca3a3d408908ae0bd.webp"
         }
       ]
+    },
+    {
+      "id": "monsters:Monster_Bananniboss_CombatData",
+      "module": "monsters",
+      "label": "食蕉首领",
+      "english": "Bananniboss",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "主体",
+          "original": "08d8b392c372459846c14e53.webp",
+          "pig": "ec501fa991464f3b322462cc.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_SpecialtyShops_QuestData1",
+      "module": "events",
+      "label": "搭档传送门（富尔佳商店）",
+      "english": "Partner Portal - Forja (Pygmalien)",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "场景",
+          "original": "f1a5ce83619fb1f220ce030e.webp",
+          "pig": "5f6e29ff33a3a5be5ab8bbdf.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_ExploreTinyWorld_QuestData",
+      "module": "events",
+      "label": "盛大开业",
+      "english": "Explore Tiny World",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "主体",
+          "original": "86478176031dc17f1b00fd01.webp",
+          "pig": "7d0923bba9f33585d485a137.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Merchant_Sprout_MerchantData",
+      "module": "events",
+      "label": "小芽",
+      "english": "Sprout",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "主体",
+          "original": "cbcec54b06babc3cc112e527.webp",
+          "pig": "19f2f059bd0370070aff5d5a.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_WhereAmI_QuestData",
+      "module": "events",
+      "label": "我在哪？",
+      "english": "Where Am I?",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "主体",
+          "original": "243bdacdf326353ddc575e7c.webp",
+          "pig": "3aef222c4ef66d7149b091d8.webp"
+        }
+      ]
+    },
+    {
+      "id": "monsters:Monster_BarnacleBigwig_CombatData",
+      "module": "monsters",
+      "label": "藤壶大亨",
+      "english": "Barnacle Bigwig",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "主体",
+          "original": "7fee4d577b0a311d3cee9bba.webp",
+          "pig": "602afb4abb9754b4d19ae3ca.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_BurningLibrary_QuestData",
+      "module": "events",
+      "label": "燃烧的图书馆",
+      "english": "Burning Library",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "场景",
+          "original": "3b0a53cf1d17b92f8c6ae30b.webp",
+          "pig": "f9155b6fd26cbcd9e200d6d8.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_SpecialtyShops_QuestData",
+      "module": "events",
+      "label": "搭档传送门",
+      "english": "Partner Portal",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "场景",
+          "original": "7f57ad0df9acc6ba1e875b85.webp",
+          "pig": "a46de8d56cca8d9ee71a2c1d.webp"
+        }
+      ]
+    },
+    {
+      "id": "events:Event_EthergyOutlet_QuestData",
+      "module": "events",
+      "label": "以太能量枢纽",
+      "english": "Ethergy Outlet",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "场景",
+          "original": "bfc5d408a904f822a4e9f8f4.webp",
+          "pig": "b8f4b7eaf345a9937794559f.webp"
+        }
+      ]
     }
   ]
 }

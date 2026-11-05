@@ -1,0 +1,477 @@
+{
+  "version": "1.2.0",
+  "date": "2026-11-05",
+  "addedEventControls": 7,
+  "addedMonsterControls": 2,
+  "uniqueImages": 8,
+  "coveredEncounterRecords": 18,
+  "records": [
+    {
+      "assetName": "Monster_Bananniboss_CombatData",
+      "category": "monster",
+      "label": "食蕉首领",
+      "names": [
+        "食蕉首领"
+      ],
+      "cards": [
+        {
+          "id": "1a3f7d6a-3f24-42dc-ba27-9d4bf199d0b8",
+          "name": "[Tiny World Expedition] Bananniboss",
+          "type": "CombatEncounter"
+        },
+        {
+          "id": "2048fa32-9254-4858-8ec4-ad2815977e0b",
+          "name": "Bananniboss",
+          "type": "CombatEncounter"
+        }
+      ],
+      "artKeys": [
+        "6fae3f36b9394f9cbad6d0cae9205123"
+      ],
+      "role": "portrait",
+      "file": "Monster_Bananniboss_CombatData__pig.png",
+      "sha256": "e15783fc0ce2ff1fcb39a4dcef953ea2d950bc6a48911f251b5cb1ea8bfb2d48",
+      "originalSha256": "938447dc863d337f7730bf98fa0ad0ac2383f0ac34e09423ac29246400203130",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 333.56646706586827,
+      "pivot": [
+        0.5151987890248212,
+        0.5045077309495841
+      ],
+      "previewScale": 0.9398426729090074,
+      "previewOrigin": [
+        0.015794193043428273,
+        0.02584210564108458
+      ],
+      "sourceAlphaBounds": [
+        9,
+        62,
+        942,
+        897
+      ],
+      "generatedAlphaBounds": [
+        7,
+        35,
+        1190,
+        1123
+      ]
+    },
+    {
+      "assetName": "Event_SpecialtyShops_QuestData1",
+      "category": "event",
+      "label": "搭档传送门（富尔佳商店）",
+      "names": [
+        "Partner Portal - Forja (Pygmalien)",
+        "Partner Portal - Forja (Vanessa)",
+        "Partner Portal - Forja (Dooley)",
+        "Partner Portal - Forja (Jules)",
+        "Partner Portal - Forja (Karnok)",
+        "Partner Portal - Forja (Stelle)",
+        "Partner Portal - Forja (Dragons)",
+        "Partner Portal - Forja (Mak)"
+      ],
+      "cards": [
+        {
+          "id": "2443e495-209d-485d-a5a2-39e46cff9c9e",
+          "name": "Partner Portal - Forja (Pygmalien)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "62c1cb63-b94e-4e3d-9dfd-99f5d88054df",
+          "name": "Partner Portal - Forja (Vanessa)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "7aa5a3e1-b819-4d1c-afbe-5748f5de19c1",
+          "name": "Partner Portal - Forja (Dooley)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "a5d40e13-cbfd-406f-b010-3b2b7bb8fc85",
+          "name": "Partner Portal - Forja (Jules)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "b13a0aec-de7b-4735-b3ab-bc24074bc487",
+          "name": "Partner Portal - Forja (Karnok)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "b2957f45-afb8-4f46-923e-c4253f9bbd4a",
+          "name": "Partner Portal - Forja (Stelle)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "bad273f7-29cd-49dd-b459-29f05c4fc2f4",
+          "name": "Partner Portal - Forja (Dragons)",
+          "type": "PedestalEncounter"
+        },
+        {
+          "id": "cd23f4c6-9131-434c-b773-abb540a2ef42",
+          "name": "Partner Portal - Forja (Mak)",
+          "type": "PedestalEncounter"
+        }
+      ],
+      "artKeys": [
+        "b4726ca1062394d3a9d0f54d31f374f3"
+      ],
+      "role": "background",
+      "file": "Event_SpecialtyShops_QuestData__pig.png",
+      "sha256": "c9f53b054441c8612da17cc1a9a1453ef16a4b5172a1874a888cab976fffaf0b",
+      "originalSha256": "816c731a871f06fd26ba0ffbff2c3572371663e1bc3996275428d7c4bd2e93cf",
+      "sharedWith": "Event_SpecialtyShops_QuestData",
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ],
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "generatedAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "assetName": "Event_ExploreTinyWorld_QuestData",
+      "category": "event",
+      "label": "盛大开业",
+      "names": [
+        "盛大开业",
+        "微缩世界探险"
+      ],
+      "cards": [
+        {
+          "id": "39e4aeb6-06f8-45af-a5d1-7e0ca01bd194",
+          "name": "Grand Opening",
+          "type": "EventEncounter"
+        },
+        {
+          "id": "42db3205-58d5-4cfe-b537-14091b518ff6",
+          "name": "[Tiny World Expedition] Tiny World Expedition",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "fe5357605f1049cca48b4e409effef4d"
+      ],
+      "role": "portrait",
+      "file": "Event_ExploreTinyWorld_QuestData__pig.png",
+      "sha256": "bb0634eb5bdc3d1ff23938c3f25f1bfabab2d6147139abc02e35f71c206eba67",
+      "originalSha256": "900405f8d28527e675fac78199e1f0236501adb99dd14b5bfaee8113a9282511",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 321.5609756097561,
+      "pivot": [
+        0.4785175244096938,
+        0.5052417629439453
+      ],
+      "previewScale": 0.9749317354368932,
+      "previewOrigin": [
+        0.0334780794902913,
+        0.007423771237864085
+      ],
+      "sourceAlphaBounds": [
+        64,
+        73,
+        1022,
+        893
+      ],
+      "generatedAlphaBounds": [
+        38,
+        69,
+        1240,
+        1099
+      ]
+    },
+    {
+      "assetName": "Merchant_Sprout_MerchantData",
+      "category": "event",
+      "label": "小芽",
+      "names": [
+        "小芽"
+      ],
+      "cards": [
+        {
+          "id": "5e1ac00b-1abc-44cb-8f9c-6755327580c5",
+          "name": "Sprout",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "35461df1ad94452f91f97971b00c137a"
+      ],
+      "role": "portrait",
+      "file": "Merchant_Sprout_MerchantData__pig.png",
+      "sha256": "3c7090d4a810ecb2de9ad055f11b0b81785da02d6ce4e02d61cbab5e58e5dd96",
+      "originalSha256": "53239ed6b7f9400b5b2ba44ca276b6446a354888cbb903ef1966f4c074175c0a",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 320.6736842105263,
+      "pivot": [
+        0.5148157475027281,
+        0.5095987576596995
+      ],
+      "previewScale": 0.9776293329831933,
+      "previewOrigin": [
+        -0.003298975840336227,
+        0.001801306460084029
+      ],
+      "sourceAlphaBounds": [
+        7,
+        72,
+        957,
+        980
+      ],
+      "generatedAlphaBounds": [
+        13,
+        66,
+        1203,
+        1199
+      ]
+    },
+    {
+      "assetName": "Event_WhereAmI_QuestData",
+      "category": "event",
+      "label": "我在哪？",
+      "names": [
+        "我在哪？"
+      ],
+      "cards": [
+        {
+          "id": "875caea4-93c5-440b-a9fd-2886eeaa0fc5",
+          "name": "[Tiny World Expedition] Where am I?",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "d0ec7fff52c347e088761f9a5af7e4c6"
+      ],
+      "role": "portrait",
+      "file": "Event_WhereAmI_QuestData__pig.png",
+      "sha256": "5f00c1249906d7a81921340368970fe5b679261bccf4d08adce5260c63705848",
+      "originalSha256": "95594c13e7045acd853c6386dd652edc48b3a865eb31a42d6e0e6766777373b3",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 341.1348837209302,
+      "pivot": [
+        0.4989373539557138,
+        0.4976252735432662
+      ],
+      "previewScale": 0.9189913285340314,
+      "previewOrigin": [
+        0.04148089823298429,
+        0.04268668875436299
+      ],
+      "sourceAlphaBounds": [
+        83,
+        74,
+        943,
+        893
+      ],
+      "generatedAlphaBounds": [
+        54,
+        48,
+        1200,
+        1136
+      ]
+    },
+    {
+      "assetName": "Monster_BarnacleBigwig_CombatData",
+      "category": "monster",
+      "label": "藤壶大亨",
+      "names": [
+        "藤壶大亨"
+      ],
+      "cards": [
+        {
+          "id": "9f8fa7f6-c322-4ff6-b81f-c379305b97f4",
+          "name": "[Tiny World Expedition] Barnacle Bigwig",
+          "type": "CombatEncounter"
+        }
+      ],
+      "artKeys": [
+        "978ad7d6f8504f4f802467a00a008475"
+      ],
+      "role": "portrait",
+      "file": "Monster_BarnacleBigwig_CombatData__pig.png",
+      "sha256": "5a4df76f82215d96a996ad845ffb21f79220907164d0a7f0852fc57b7726de43",
+      "originalSha256": "fcdf3467e47864c025ffa90e472b8ea829b9c03229dee4d5d9cc6d65463fcc09",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 335.84826132771343,
+      "pivot": [
+        0.538584222794749,
+        0.512334817309583
+      ],
+      "previewScale": 0.933457266566265,
+      "previewOrigin": [
+        -0.002745356425702783,
+        0.02175734186746986
+      ],
+      "sourceAlphaBounds": [
+        1,
+        73,
+        950,
+        954
+      ],
+      "generatedAlphaBounds": [
+        5,
+        57,
+        1250,
+        1170
+      ]
+    },
+    {
+      "assetName": "Event_BurningLibrary_QuestData",
+      "category": "event",
+      "label": "燃烧的图书馆",
+      "names": [
+        "燃烧的图书馆"
+      ],
+      "cards": [
+        {
+          "id": "bea25390-0ec6-45fd-be00-d07649d7586a",
+          "name": "Burning Library",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "8db9a19c11a1f454a8226ddbdb5573c8"
+      ],
+      "role": "background",
+      "file": "Event_BurningLibrary_QuestData__pig.png",
+      "sha256": "664503625503f4a658a1aab9a1b64df3405e028ea7f24239bc170bebfd3ed601",
+      "originalSha256": "caa52ed5ff09fc747f5e2d3d66c8992edc2513e84971417a633ffb875b895ab2",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ],
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "generatedAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "assetName": "Event_SpecialtyShops_QuestData",
+      "category": "event",
+      "label": "搭档传送门",
+      "names": [
+        "搭档传送门"
+      ],
+      "cards": [
+        {
+          "id": "d16c204b-33d5-41d8-9621-67b240cd1fd5",
+          "name": "Partner Portal",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "5cfc8b40bc90bcc428aef2c6c024d3ff"
+      ],
+      "role": "background",
+      "file": "Event_SpecialtyShops_QuestData__pig.png",
+      "sha256": "c9f53b054441c8612da17cc1a9a1453ef16a4b5172a1874a888cab976fffaf0b",
+      "originalSha256": "816c731a871f06fd26ba0ffbff2c3572371663e1bc3996275428d7c4bd2e93cf",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ],
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "generatedAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    },
+    {
+      "assetName": "Event_EthergyOutlet_QuestData",
+      "category": "event",
+      "label": "以太能量枢纽",
+      "names": [
+        "以太能量枢纽"
+      ],
+      "cards": [
+        {
+          "id": "f418a73c-d442-4ee1-aa7f-ec43f0418d9f",
+          "name": "[Tiny World Expedition] Ethergy Nexus",
+          "type": "EventEncounter"
+        }
+      ],
+      "artKeys": [
+        "229c8b96be5f49e68161267b023814ac"
+      ],
+      "role": "background",
+      "file": "Event_EthergyOutlet_QuestData__pig.png",
+      "sha256": "d95cfb67c6bef459e2e0d19dc8efceaf9c877c9c2a5bbec085e73c9dcdc0ae58",
+      "originalSha256": "1f45fd5654a5505203ba1c7964715c6daf423728a982e0f66c2eaed5496f7a33",
+      "sharedWith": null,
+      "pixelsIdentical": true,
+      "pixelsPerUnit": 313.5,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "previewScale": 1,
+      "previewOrigin": [
+        0,
+        0
+      ],
+      "sourceAlphaBounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "generatedAlphaBounds": [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    }
+  ]
+}

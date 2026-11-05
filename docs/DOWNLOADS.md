@@ -13,12 +13,13 @@
 
 ## 首次安装、其他旧版本或修复缺失素材
 
-下载以下 **4 个 ZIP**，合计约 3.67 GB：
+下载以下 **5 个 ZIP**，合计约 3.69 GB：
 
 1. `Dazhuzha-v1.2.0-Core.zip`
 2. `Dazhuzha-v1.2.0-Assets-01.zip`
 3. `Dazhuzha-v1.2.0-Assets-02.zip`
 4. `Dazhuzha-v1.2.0-Assets-03.zip`
+5. `Dazhuzha-v1.2.0-Assets-04.zip`（本次补齐的事件与野怪）
 
 全部解压到同一位置，合并同名的 `Dazhuzha-v1.2.0` 文件夹。这些是独立 ZIP，不能只解压第一卷。预先安装匹配的 BepInEx 5，退出游戏和配置器，双击“安装大猪扎.cmd”并选择包含 `TheBazaar.exe` 的目录。双击“打开大猪扎配置器.cmd”选择内容、保存，再重新启动游戏。
 
