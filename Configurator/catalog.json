@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "modules": [
     {
       "id": "cards",
@@ -32435,6 +32435,358 @@
           "label": "全身",
           "original": "d9c82590d6165157e9028a53.webp",
           "pig": "abd02d55e5c9284ad77d9a3c.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:021639c0-4a9c-49d8-8254-6376994823e2",
+      "module": "cards",
+      "label": "耗尽装置",
+      "english": "Depleted Device",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "7cd81443f4dd1323d523209e.webp",
+          "pig": "072e288f3fac051017f9f57d.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:234ddaa0-0e51-4668-946b-d270a49899dd",
+      "module": "cards",
+      "label": "火柴魔杖",
+      "english": "Matchstick Wand",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "54355b3ea4e554ff40db5df7.webp",
+          "pig": "d16d461525c481a9a5055669.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:24dc340b-bb3d-4c9b-8715-a807c0c06a8c",
+      "module": "cards",
+      "label": "[Tiny World Expedition] Tiny World Ticket",
+      "english": "[Tiny World Expedition] Tiny World Ticket",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "0da8725be0cd2fc86364494c.webp",
+          "pig": "57e9e93efcea7569ec336d9b.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:2e349bdf-9c33-4c06-9f0b-04ccf174ea6d",
+      "module": "cards",
+      "label": "食蕉球",
+      "english": "Bananniball",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "a2f6d348e9dd933c95a6e075.webp",
+          "pig": "7f74a07ddacc2bf1dd90e67e.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:3a939e5a-4601-40ba-9814-5e2645a4a74a",
+      "module": "cards",
+      "label": "匠人印记",
+      "english": "Maker's Mark",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "4353ad9e9fc5fc85d38bb2e9.webp",
+          "pig": "298e0a57bae258c457717502.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:4e8c7da4-c9e8-4e04-98a8-ac67a2d493fe",
+      "module": "cards",
+      "label": "蚌壳护腕",
+      "english": "Clam Shell Bracer",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "beaa7ba3a6e2d7ad58889bf9.webp",
+          "pig": "e24b305e8829280f01a9f183.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:570f5622-89f3-4ef8-8b00-cb88a5aeb5cb",
+      "module": "cards",
+      "label": "深渊日冕",
+      "english": "Suncrest of the Deep",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "86e1102e6d0f3ceb08596f4e.webp",
+          "pig": "8bc493c799802dfe568ea699.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:5aaed776-0eb9-4aa6-846e-1340d87c5903",
+      "module": "cards",
+      "label": "蒲公英马车",
+      "english": "Dandelion Carriage",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "4eea170ad1a0dd743752293a.webp",
+          "pig": "6145d7d747875e3e575676f2.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:5b205ebf-dc4a-46de-abb4-494cb73b5f02",
+      "module": "cards",
+      "label": "回形针弓",
+      "english": "Paper Clip Bow",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "2b54d19837af2f1968a8f67e.webp",
+          "pig": "dd90ea076fff91ba4011de12.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:6840ec1d-f9fc-443c-a7f8-4b9e6cbf0313",
+      "module": "cards",
+      "label": "庞然巨钳",
+      "english": "Colossal Claw",
+      "size": "Large",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "2e353265d94b5ac1e7785426.webp",
+          "pig": "aa4634ebd2090cd3f233f1dc.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:70fe099e-a5ca-4c93-8ccc-ac01cfd44a77",
+      "module": "cards",
+      "label": "燃烧镜",
+      "english": "Burning Glass",
+      "size": "Large",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "5e568661a5029f60b24dc1da.webp",
+          "pig": "014aa3eca0a57688982813da.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:7b30db1a-80c8-4889-ae2f-12b0ad047796",
+      "module": "cards",
+      "label": "尺寸调节仪",
+      "english": "Sizeinator",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "b37fc48e3ec9a975cd647a12.webp",
+          "pig": "0aafdc84b9310634c43292d6.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:8169bf55-6b2e-4884-a5fc-a665072620aa",
+      "module": "cards",
+      "label": "巴努叶斗篷",
+      "english": "Banu Leaf Cloak",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "31810dded9ac4418e1026ee5.webp",
+          "pig": "35225ff3ca59609f6a5fdb00.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:933b4fd4-8dba-406e-b34d-7efd6e2edb35",
+      "module": "cards",
+      "label": "椰子流星索",
+      "english": "Coconut Bolas",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "1f3ff1132e067a51fa3946d7.webp",
+          "pig": "97a3fd080e37b4bb1f857552.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:9b40ee52-8c2b-4d83-851d-75905c511e41",
+      "module": "cards",
+      "label": "按钮护盾",
+      "english": "Button Shield",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "e150c243f99e66fbeacdefd4.webp",
+          "pig": "3ecd57ce6b8a3665c89a052c.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:9fadfce7-c118-48a2-81ea-0d64e3e16756",
+      "module": "cards",
+      "label": "食蕉臂 右",
+      "english": "Bananniarm R",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "d52ec67e2d83432546c5d414.webp",
+          "pig": "6218c903fe0bbe61c3b896b4.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:aa2ffa22-58de-48ea-aef4-b79bacedfb03",
+      "module": "cards",
+      "label": "巨怪弹珠",
+      "english": "Monstrous Marble",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "92595619ea59626ca9d37813.webp",
+          "pig": "115d0855f81e0870396c7bbe.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:c124c6d3-bc05-4ffa-a109-49be8ae876ee",
+      "module": "cards",
+      "label": "刺针",
+      "english": "Needler",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "785edf9ee6c4af4a736bcca9.webp",
+          "pig": "1df766724ba5465241b661d1.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:d3542358-90ca-4359-9ef4-77ec2aa693aa",
+      "module": "cards",
+      "label": "藤壶",
+      "english": "Barnacle",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "e8f0a458edd40f36dee4de3c.webp",
+          "pig": "76919bfa836a96f27dcfbe2b.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:db5217ba-25ad-4045-b3c8-6bcf5fd8524a",
+      "module": "cards",
+      "label": "食蕉臂 左",
+      "english": "Bananniarm L",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "3dccd76e2e84eeb11baf01de.webp",
+          "pig": "3d4a1ffd10909f7bb5a0c994.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:edb37ff9-072b-485b-992f-0af02d71235c",
+      "module": "cards",
+      "label": "咬咬王",
+      "english": "King Bitey",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "ebfa6cec13ef621b373366b9.webp",
+          "pig": "e3130ebc680f1386c5835ed0.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:f8a1d8b7-4284-4029-a2ba-7bf1b7ea6a16",
+      "module": "cards",
+      "label": "食蕉巨口",
+      "english": "Banannimaw",
+      "size": "Large",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "9eab9315a95607d642ed44c8.webp",
+          "pig": "4eb3a35ca3a3d408908ae0bd.webp"
         }
       ]
     }

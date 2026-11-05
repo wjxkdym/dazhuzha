@@ -7,17 +7,20 @@ $packageRoot=Join-Path $fixtureRoot 'package'
 $gameRoot=Join-Path $fixtureRoot 'game'
 $utf8=New-Object Text.UTF8Encoding($false)
 $checks=[Collections.Generic.List[string]]::new()
+$script:fixtureGameProcess=$null
 function Assert-Installer([bool]$Condition,[string]$Name){if(-not $Condition){throw $Name};$checks.Add($Name)}
 function Write-Fixture([string]$Path,[string]$Text){
  New-Item -ItemType Directory -Path (Split-Path -Parent $Path) -Force | Out-Null
  [IO.File]::WriteAllText($Path,$Text,$utf8)
 }
 function Invoke-FixtureInstaller {
+ $fixtureReturnedProcess=$script:fixtureGameProcess
  # Only process discovery is isolated; the unmodified production installer runs
  # against the newly created dummy game directory, never the user's real game.
  function Get-Process {
   [CmdletBinding()]param([string[]]$Name)
   if(@($Name | Where-Object {$_ -notin @('TheBazaar','PigModConfigurator')}).Count){throw 'Unexpected process query'}
+  if($Name -contains 'TheBazaar'){$fixtureReturnedProcess}
  }
  & (Join-Path $packageRoot 'Install.ps1') -GamePath $gameRoot | Out-Null
 }
@@ -31,7 +34,14 @@ $manifest=[ordered]@{schemaVersion=1;version='1.1.0';brand=$brand;files=@($entry
 $manifestPath=Join-Path $packageRoot 'package-files.json'
 Write-Fixture $manifestPath ($manifest | ConvertTo-Json -Depth 6)
 Assert-Installer (-not ([IO.File]::ReadAllBytes($manifestPath)[0] -eq 239)) 'Fixture manifest is UTF-8 without BOM'
+$script:fixtureGameProcess=[pscustomobject]@{Threads=@(1);HandleCount=1;MainWindowHandle=[IntPtr]::Zero}
+$rejected=$false
+try{Invoke-FixtureInstaller}catch{if($_.Exception.Message -notlike 'Exit The Bazaar before installing.*'){throw};$rejected=$true}
+Assert-Installer $rejected 'Active game process blocks installation'
+$script:fixtureGameProcess=[pscustomobject]@{Threads=@();HandleCount=0;MainWindowHandle=[IntPtr]::Zero}
 Invoke-FixtureInstaller
+Assert-Installer (Test-Path -LiteralPath (Join-Path $gameRoot $entry.target)) 'Exited zero-thread process entry does not block installation'
+$script:fixtureGameProcess=$null
 Assert-Installer ((Get-FileHash -LiteralPath (Join-Path $gameRoot $entry.target) -Algorithm SHA256).Hash -eq $entry.sha256) 'Real installer installs UTF-8 manifest with Chinese brand'
 $settingsPath=Join-Path $gameRoot 'BepInEx/config/PigModSuite/settings.json'
 Assert-Installer (Test-Path -LiteralPath $settingsPath) 'Initial settings generated'
@@ -53,6 +63,23 @@ $rejected=$false
 try{Invoke-FixtureInstaller}catch{if($_.Exception.Message -notlike 'Package hash mismatch:*'){throw};$rejected=$true}
 Assert-Installer $rejected 'Corrupt package file rejected'
 Assert-Installer ((Get-Content -LiteralPath (Join-Path $gameRoot $entry.target) -Raw -Encoding UTF8) -eq 'existing user file') 'Failed verification leaves existing game files untouched'
+Remove-Item -LiteralPath (Join-Path $packageRoot 'Configurator/fixture.txt')
+$manifest.updatePackage=$true
+$manifest.version='1.2.0'
+Write-Fixture $manifestPath ($manifest | ConvertTo-Json -Depth 6)
+$rejected=$false
+try{Invoke-FixtureInstaller}catch{if($_.Exception.Message -notlike 'Update requires the previous complete installation.*'){throw};$rejected=$true}
+Assert-Installer $rejected 'Incremental package rejects missing or incompatible base before copying'
+Write-Fixture (Join-Path $gameRoot $entry.target) 'updated payload'
+Invoke-FixtureInstaller
+Assert-Installer ((Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8) -eq $customSettings) 'Incremental update preserves individual user choices'
+$installed=Get-Content -LiteralPath (Join-Path $gameRoot 'PigModConfigurator/installation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+Assert-Installer ($installed.version -eq '1.2.0') 'Installed version follows package manifest'
+$manifest.updatePackage=$false
+Write-Fixture $manifestPath ($manifest | ConvertTo-Json -Depth 6)
+$rejected=$false
+try{Invoke-FixtureInstaller}catch{if($_.Exception.Message -notlike 'Missing package file:*'){throw};$rejected=$true}
+Assert-Installer $rejected 'Full package still rejects missing payload even if installed file matches'
 if($ReleaseManifest){
  $release=Get-Content -LiteralPath $ReleaseManifest -Raw -Encoding UTF8 | ConvertFrom-Json
  Assert-Installer ($release.schemaVersion -eq 1 -and $release.brand -eq $brand -and $release.files.Count -gt 6000) 'Full release manifest parses with Chinese brand and all file records'

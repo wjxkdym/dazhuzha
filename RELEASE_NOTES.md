@@ -1,29 +1,22 @@
-# 大猪扎 v1.1.0-preview.2-lossless
+# 大猪扎 v1.2.0
 
-## 2026-10-25 安装热修复（hotfix 1）
+2026-11-05 客户端适配更新，已核对最新热修复 Build 26443971（游戏 1.0.13082）。
 
-修复部分中文 Windows 用户选择游戏目录后出现红字、`Install.ps1:16` / `ConvertFrom-Json` 报错的问题。安装器现在明确按 UTF-8 读取文件清单，兼容 Windows 自带的 PowerShell 5.1。
+- 新增 **22 张**猪化卡图，包括耗尽装置、火柴魔杖、尺寸调节仪、藤壶、咬咬王与食蕉系列等；按新版原画重新绘制**聚焦核心、壮胆酒**，共更新 24 张。
+- 卡牌以游戏原图为基础，保留场景、构图与已有文字，增加可爱的猪元素。新增 PNG 无损优化后逐张验证 RGBA 像素一致。
+- 适配新版客户端的异步卡牌材质与英雄头像加载接口；每张卡保留原生附魔材质、遮罩、颜色和动画，只替换主贴图。
+- 配置器收录 1,415 张卡，其中 1,398 张可启用；全部模块合计 1,977 个独立选项。更新保留原有模块与单卡选择。
+- 新增完整性校验的增量升级包；继续兼容 Windows PowerShell 5.1 的 UTF-8 文件清单。
 
-- **已下载的用户**：只下载 `Dazhuzha-v1.1.0-preview.2-lossless-InstallerFix.zip`，将其中的 `Install.ps1` 覆盖到原解压目录（与“安装大猪扎.cmd”同级），再运行安装。无需重新下载素材。
-- **新用户**：下载本页更新后的 Core ZIP 和全部 3 个 Assets ZIP；Core 已包含修复。
-- GitHub 与百度网盘沿用原下载链接。3 个 Assets ZIP 完全不变；Core 校验值已更新，补丁校验值也收录在 `SHA256SUMS.txt`。
-- Windows PowerShell 5.1（中文默认代码页）和 PowerShell 7 各通过 9 项隔离安装检查，包括配置保留、备份及损坏文件拒绝安装；完整 6,450 项文件清单解析成功。
+## 下载
 
-「大猪扎」英雄皮肤补齐后的整合版本。Logo 基于游戏原字标的金边、银蓝字面和菱形宝石结构猪化，配置器同步使用新名称与图标。
+- [GitHub Releases](https://github.com/wjxkdym/dazhuzha/releases/tag/v1.2.0)
+- [百度网盘](https://pan.baidu.com/s/12-WcW1WVOOy_Hkjc8BMMlQ?pwd=rb3y)，提取码 **rb3y**，永久分享。
 
-- 整合卡牌、英雄、事件、野怪、储存箱和主界面 6 个模块。
-- 本地配置器可按单卡、单皮肤或成组的动画图层选择内容，支持预览、搜索、方案导入导出。
-- 收录 1,376 张可启用的正式卡猪化图，保留卡牌原始背景和文字，附魔沿用原生材质与特效。
-- 当前客户端清单中的 176 套英雄皮肤全部完成，共 352 张头像与立绘，每套独立配置；不提供皮肤解锁功能。
-- 保留旧插件 ID 与配置路径，安装更新保留用户的勾选配置。
-- 安装器校验素材并备份要更新的文件，发生写入错误时回滚。
+**老用户（已完整安装 v1.1.0-preview.2-lossless）**：仅下载 `Dazhuzha-v1.2.0-Update-from-v1.1.0-lossless.zip`，解压到新文件夹，退出游戏和配置器，运行“安装大猪扎.cmd”，选择原游戏目录。增量包会校验未携带素材是否已安装且哈希匹配；如果提示基础文件缺失或不一致，请改用完整包。
 
-## 下载与安装
+**新用户或其他旧版本**：下载 `Dazhuzha-v1.2.0-Core.zip` 与全部 3 个 `Dazhuzha-v1.2.0-Assets-XX.zip`，解压到同一目录并合并同名文件夹，再运行安装。BepInEx 5 需预先安装；本包不含游戏程序或 BepInEx 核心。
 
-下载本版本 Core 和所有 Assets ZIP，解压到同一位置并合并同名目录，再运行“安装大猪扎.cmd”。BepInEx 5 需要另行安装，本包不包含游戏程序或 BepInEx 核心。
+完整包与增量包二选一，不要混用不同版本。GitHub 自动生成的 Source code 不包含美术素材。
 
-## 下载渠道
-
-本版使用百度网盘和 [GitHub Releases](https://github.com/wjxkdym/dazhuzha/releases/tag/v1.1.0-preview.2-lossless)，完整清单与校验值见 [下载说明](https://github.com/wjxkdym/dazhuzha/blob/main/docs/DOWNLOADS.md)。无损压缩包合计约 3.63 GB，图片尺寸和解码像素保持一致。
-
-百度网盘：https://pan.baidu.com/s/1mrMRBw9EiSt3kIHC6y7zKw?pwd=q79x ，提取码：q79x。
+全部 ZIP 校验值见同目录 `SHA256SUMS.txt`；[检查范围](https://github.com/wjxkdym/dazhuzha/blob/main/docs/VERIFICATION.md)与[逐卡更新清单](https://github.com/wjxkdym/dazhuzha/blob/main/docs/card-update-1.2.0.json)可查看。美术包含 AI 辅助重绘，项目与官方无隶属关系。

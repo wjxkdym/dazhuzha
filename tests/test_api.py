@@ -18,8 +18,13 @@ state=request('api/state');defaults=state['defaults'];catalog=request('catalog.j
 check('Dazhuzha brand is shown', '大猪扎' in request('index.html').decode('utf-8'))
 check('brand logo is served',request('dazhuzha-logo.png')[:8]==b'\x89PNG\r\n\x1a\n')
 check('brand icon is served',request('dazhuzha-icon.png')[:8]==b'\x89PNG\r\n\x1a\n')
-check('1393 cards, 1376 selectable',len([x for x in items if x['module']=='cards'])==1393 and len(cards)==1376)
-check('1955 unique catalog controls',len(items)==len({i['id'] for i in items})==1955)
+check('1415 cards, 1398 selectable',len([x for x in items if x['module']=='cards'])==1415 and len(cards)==1398)
+check('1977 unique catalog controls',len(items)==len({i['id'] for i in items})==1977)
+updated=json.loads((ROOT/'docs/card-update-1.2.0.json').read_text('utf-8'))['cards']
+for update in updated:
+    item=next(x for x in cards if x['id']=='cards:'+update['id'])
+    for kind in ('original','pig'):
+        check('updated card '+update['id']+' '+kind,request('previews/'+item['parts'][0][kind])[:4]==b'RIFF')
 heroes=[x for x in items if x['module']=='heroes']
 check('176 distinct hero skin controls',len(heroes)==176)
 ready=[x for x in heroes if x['available']]

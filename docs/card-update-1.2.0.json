@@ -1,0 +1,224 @@
+{
+  "version": "1.2.0",
+  "date": "2026-11-05",
+  "added": 22,
+  "updated": 2,
+  "cards": [
+    {
+      "id": "021639c0-4a9c-49d8-8254-6376994823e2",
+      "name": "Depleted Device",
+      "chinese": "耗尽装置",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "da2ff9d7bb28abdedbaa72b665abe78266e95814ed4cfee1e2bee394662ea184",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "234ddaa0-0e51-4668-946b-d270a49899dd",
+      "name": "Matchstick Wand",
+      "chinese": "火柴魔杖",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "ae2018702a548b779fefc69a8d5271e2913c44a35e647270ee74550a3f65b2fa",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "24dc340b-bb3d-4c9b-8715-a807c0c06a8c",
+      "name": "[Tiny World Expedition] Tiny World Ticket",
+      "chinese": "[Tiny World Expedition] Tiny World Ticket",
+      "size": "Small",
+      "change": "added",
+      "sha256": "f7b9f3f2cfe442951ef09c3266ec05fc83ca55ff2abbd3ba434de01d43692d49",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "2e349bdf-9c33-4c06-9f0b-04ccf174ea6d",
+      "name": "Bananniball",
+      "chinese": "食蕉球",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "f64f88346abc0c0de219145826544c7af445d04f9fe97071b9414a8501ca73d6",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "3a939e5a-4601-40ba-9814-5e2645a4a74a",
+      "name": "Maker's Mark",
+      "chinese": "匠人印记",
+      "size": "Small",
+      "change": "added",
+      "sha256": "efca0d7cda6ac38d2474f3ddca5543b4662c8a4f6573b0be59399d14d645f5de",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "4e8c7da4-c9e8-4e04-98a8-ac67a2d493fe",
+      "name": "Clam Shell Bracer",
+      "chinese": "蚌壳护腕",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "03bc6b1f4bd7d1ca59e83e9eee0eefe68d29264ad7b57df9dfa54c6b178f5f07",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "570f5622-89f3-4ef8-8b00-cb88a5aeb5cb",
+      "name": "Suncrest of the Deep",
+      "chinese": "深渊日冕",
+      "size": "Small",
+      "change": "added",
+      "sha256": "2abf3ff342d87623ed7f3337637b670b55e13201e23e6952b26611c7d6045968",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "5aaed776-0eb9-4aa6-846e-1340d87c5903",
+      "name": "Dandelion Carriage",
+      "chinese": "蒲公英马车",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "6a7bf56b5152c1bb4c7773ed383502982b43159dd78ce6d3164e62c5f4ab00c8",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "5b205ebf-dc4a-46de-abb4-494cb73b5f02",
+      "name": "Paper Clip Bow",
+      "chinese": "回形针弓",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "5d1a6f5a9d7b58830fac2e743bed043eee72a393ed751f2bb67e4f35c3ac99df",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "6840ec1d-f9fc-443c-a7f8-4b9e6cbf0313",
+      "name": "Colossal Claw",
+      "chinese": "庞然巨钳",
+      "size": "Large",
+      "change": "added",
+      "sha256": "4cd1ba0428482c056094659319046aae623ecab49536053b55542c814a90ef1f",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "70fe099e-a5ca-4c93-8ccc-ac01cfd44a77",
+      "name": "Burning Glass",
+      "chinese": "燃烧镜",
+      "size": "Large",
+      "change": "added",
+      "sha256": "4f890f24f47894ace0c4e66e35e82b6a4a26ff72519e8df8fb0d899716f1d45f",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "7b30db1a-80c8-4889-ae2f-12b0ad047796",
+      "name": "Sizeinator",
+      "chinese": "尺寸调节仪",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "6ce260450dbc5d255c1121af484ce4d097b524ff6aaa43f1c0fcabdcca834a3a",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "8169bf55-6b2e-4884-a5fc-a665072620aa",
+      "name": "Banu Leaf Cloak",
+      "chinese": "巴努叶斗篷",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "c47b89cb8f1eb16c54cbe2b296a7393564e83b87bc86f91a6b2e9315283a20be",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "933b4fd4-8dba-406e-b34d-7efd6e2edb35",
+      "name": "Coconut Bolas",
+      "chinese": "椰子流星索",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "f965addc14e3dc58af6cdc55255f04930003b1b1963eb64b1b90e73e8ffa037a",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "93857582-f36e-4833-82e3-c79d0fd19890",
+      "name": "Liquid Courage",
+      "chinese": "壮胆酒",
+      "size": "Small",
+      "change": "original-art-changed",
+      "sha256": "7bd66e53f1205d2f3f373b1f60554d7a08cd6ffedcab219c3c443f4497d01472",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "9b40ee52-8c2b-4d83-851d-75905c511e41",
+      "name": "Button Shield",
+      "chinese": "按钮护盾",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "5c323d6a89d6d0a983e17d48207a7ef76f0f9295eaea5b0d0dc2ef8f606e548f",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "9fadfce7-c118-48a2-81ea-0d64e3e16756",
+      "name": "Bananniarm R",
+      "chinese": "食蕉臂 右",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "bd1d8ff6a3bdac4cc49c1cbc4af3239896eeae66e3818164fa9b91b1027337ee",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "aa2ffa22-58de-48ea-aef4-b79bacedfb03",
+      "name": "Monstrous Marble",
+      "chinese": "巨怪弹珠",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "dee9b09ecc695476817dbd6a3ad793fa43876faea5e080a71c395d085db681a4",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "bfa28eec-84de-41cb-bc5c-8de700a5d21f",
+      "name": "Focused Core",
+      "chinese": "聚焦核心",
+      "size": "Medium",
+      "change": "original-art-changed",
+      "sha256": "81e0b8d5b43a49a0574ea885fc2646faf8157488d4beb35d1b672493a5cd2f23",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "c124c6d3-bc05-4ffa-a109-49be8ae876ee",
+      "name": "Needler",
+      "chinese": "刺针",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "30c240524abc3b6092045d36004deefaba971b90dc60c2cf54baeb083e4b2c06",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "d3542358-90ca-4359-9ef4-77ec2aa693aa",
+      "name": "Barnacle",
+      "chinese": "藤壶",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "5757b5d6097c2cee94043c1e249e0dd159b36fa91389cbffdffcb7d49da41ef9",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "db5217ba-25ad-4045-b3c8-6bcf5fd8524a",
+      "name": "Bananniarm L",
+      "chinese": "食蕉臂 左",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "db45bde7cbc737cba64afc6054581e5b713ce0c0e4aaea3cd1ef3e8ae798d225",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "edb37ff9-072b-485b-992f-0af02d71235c",
+      "name": "King Bitey",
+      "chinese": "咬咬王",
+      "size": "Medium",
+      "change": "added",
+      "sha256": "33b82c43a8b5b1ddf9787358559ae6ded7150d7d5b5acad73c1ee03fedd50761",
+      "losslessPixelVerification": true
+    },
+    {
+      "id": "f8a1d8b7-4284-4029-a2ba-7bf1b7ea6a16",
+      "name": "Banannimaw",
+      "chinese": "食蕉巨口",
+      "size": "Large",
+      "change": "added",
+      "sha256": "f3772001ea0288f9f7d9f9196d82efb80e126b4dabe6dff4e919a761dada0345",
+      "losslessPixelVerification": true
+    }
+  ]
+}

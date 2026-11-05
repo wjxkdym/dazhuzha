@@ -67,7 +67,7 @@ def main():
     for name in ['Install.ps1','安装大猪扎.cmd','打开大猪扎配置器.cmd','README.md','RELEASE_NOTES.md','CHANGELOG.md','THIRD_PARTY_NOTICES.md','LICENSE','release-status.json']:
         shutil.copy2(REPO/name,stage/name)
     shutil.copytree(REPO/'docs',stage/'docs')
-    (stage/'package-files.json').write_text(json.dumps({'schemaVersion':1,'version':'1.1.0','brand':'大猪扎','releaseVersion':version,'files':records},ensure_ascii=False,indent=2),'utf-8')
+    (stage/'package-files.json').write_text(json.dumps({'schemaVersion':1,'version':status['runtimeVersion'],'brand':'大猪扎','releaseVersion':version,'files':records},ensure_ascii=False,indent=2),'utf-8')
     expected={r['source']:r for r in records}
     assert not any(p.name in {'installation.json','settings.json'} for p in stage.rglob('*'))
     limit=int(1.5*1024**3);core=[];groups=[];current=[];size=0

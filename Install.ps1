@@ -8,13 +8,22 @@ if(-not $GamePath){
  $GamePath=$suiteDialog.SelectedPath
 }
 $suiteGame=[IO.Path]::GetFullPath($GamePath).TrimEnd('\','/')
-function Assert-Closed {if(Get-Process -Name TheBazaar -ErrorAction SilentlyContinue){throw 'Exit The Bazaar before installing. Game files were not updated.'}}
+function Get-ActiveSuiteProcess([string]$Name){
+ Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object {
+  # Windows may retain an exited process entry while another tool owns its handle.
+  # Ignore only entries with no threads, handles or window; unreadable state blocks installation.
+  try{$_.Threads.Count -gt 0 -or $_.HandleCount -gt 0 -or $_.MainWindowHandle -ne [IntPtr]::Zero}catch{$true}
+ }
+}
+function Assert-Closed {if(Get-ActiveSuiteProcess 'TheBazaar'){throw 'Exit The Bazaar before installing. Game files were not updated.'}}
 Assert-Closed
 if(-not (Test-Path -LiteralPath (Join-Path $suiteGame 'TheBazaar.exe'))){throw 'Invalid game directory'}
 if(-not (Test-Path -LiteralPath (Join-Path $suiteGame 'BepInEx/core/BepInEx.dll'))){throw 'BepInEx must already be installed. This package does not replace the game loader.'}
-if(Get-Process -Name PigModConfigurator -ErrorAction SilentlyContinue){throw 'Close Pig Mod Configurator before installing.'}
+if(Get-ActiveSuiteProcess 'PigModConfigurator'){throw 'Close Pig Mod Configurator before installing.'}
 $suiteManifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'package-files.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if($suiteManifest.schemaVersion -ne 1){throw 'Unsupported package manifest'}
+$suiteVersion=[string]$suiteManifest.version
+if(-not $suiteVersion){throw 'Package version missing'}
 $suiteAllowed=@('PigCardArt','PigEncounterArt','PigPortraitArt','PigStorageArt','PigMainMenuArt')
 function Resolve-Target([string]$Relative){
  $resolved=[IO.Path]::GetFullPath((Join-Path $suiteGame $Relative))
@@ -45,7 +54,11 @@ foreach($entry in $suiteManifest.files){
  $target=Resolve-Target $entry.target
  $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot $entry.source))
  if(-not $source.StartsWith([IO.Path]::GetFullPath($PSScriptRoot)+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Source escapes package'}
- if(-not (Test-Path -LiteralPath $source)){throw ('Missing package file: '+$entry.source)}
+ if(-not (Test-Path -LiteralPath $source)){
+  if($suiteManifest.updatePackage -eq $true -and (Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq $entry.sha256){$suiteSkipped++;continue}
+  if($suiteManifest.updatePackage -eq $true){throw ('Update requires the previous complete installation. Download the full package; missing or different file: '+$entry.target)}
+  throw ('Missing package file: '+$entry.source)
+ }
  if((Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq $entry.sha256){$suiteSkipped++;continue}
  if((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $entry.sha256){throw ('Package hash mismatch: '+$entry.source)}
  $suitePlan.Add([pscustomobject]@{relative=$entry.target;source=$source;sha256=$entry.sha256;existed=(Test-Path -LiteralPath $target)})
@@ -64,7 +77,7 @@ if(-not (Test-Path -LiteralPath $suiteConfig)){
  $initial=[ordered]@{schemaVersion=1;modules=[ordered]@{cards=(Legacy-Enabled 'local.pigcardart.cfg' 'Enabled');heroes=(Legacy-Enabled 'local.pigportraitart.cfg' 'HeroBaseSkins');events=$encounter;monsters=$encounter;storage=(Legacy-Enabled 'local.pigstorageart.cfg' 'Enabled');mainmenu=(Legacy-Enabled 'local.pigmainmenuart.cfg' 'Enabled')};items=@{};updatedAt=(Get-Date).ToString('o')}
  Add-Generated 'BepInEx/config/PigModSuite/settings.json' ($initial|ConvertTo-Json -Depth 8)
 }
-$suiteInstallation=[ordered]@{version='1.1.0';gamePath=$suiteGame;installedAt=(Get-Date).ToString('o');backup=$suiteBackup}
+$suiteInstallation=[ordered]@{version=$suiteVersion;gamePath=$suiteGame;installedAt=(Get-Date).ToString('o');backup=$suiteBackup}
 Add-Generated 'PigModConfigurator/installation.json' ($suiteInstallation|ConvertTo-Json -Depth 5)
 Add-Generated 'BepInEx/config/PigModSuite/installation.json' ($suiteInstallation|ConvertTo-Json -Depth 5)
 Assert-Closed
@@ -92,6 +105,6 @@ try{
 }
 # Allows the package's launch shortcut to reopen this installation too.
 $suiteInstallation | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'Configurator/installation.json') -Encoding UTF8
-$suiteResult=[ordered]@{version='1.1.0';installedAt=(Get-Date).ToString('o');gamePath=$suiteGame;backup=$suiteBackup;changedFiles=$suitePlan.Count;unchangedVerifiedFiles=$suiteSkipped;configPreserved=$true;configurator=(Join-Path $suiteGame 'PigModConfigurator/PigModConfigurator.exe');inGameVisualVerified=$false}
+$suiteResult=[ordered]@{version=$suiteVersion;installedAt=(Get-Date).ToString('o');gamePath=$suiteGame;backup=$suiteBackup;changedFiles=$suitePlan.Count;unchangedVerifiedFiles=$suiteSkipped;configPreserved=$true;configurator=(Join-Path $suiteGame 'PigModConfigurator/PigModConfigurator.exe');inGameVisualVerified=$false}
 $suiteResult | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot '安装结果.json') -Encoding UTF8
 $suiteResult | ConvertTo-Json -Depth 5

@@ -55,3 +55,9 @@ python scripts/prepare_release.py --suite '完整工作包路径' --output '发�
 该脚本校验引用、每张运行时素材的 SHA-256、皮肤数量和清单一致性；只收录当前引用的预览与允许的文件。PNG 母版字节不变。输出 Core ZIP、按大小分组的 Assets ZIP、SHA256SUMS、发布说明与检查报告。
 
 保留现有插件 ID、配置 ID 与路径，避免把旧用户的逐项选择重置。换皮只更改显示素材，不改变皮肤拥有状态。
+
+## 当前客户端与增量包
+
+`tests/Test-ClientCompatibility.ps1 -GamePath '游戏目录'` 检查当前游戏 IL 与编译插件，不替代实际游戏测试。v1.2.0 针对异步材质加载保留逻辑卡牌身份，并在预览获取材质后克隆替换主贴图。
+
+`python scripts/prepare_update.py --base '上版完整目录' --release '新版发布输出目录'` 生成增量 ZIP。增量包包含完整目标清单、变更文件和安装入口；未携带文件必须在已有安装中哈希匹配，不能用于首次安装。

@@ -1639,7 +1639,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_body.png",
-      "sha256": "e88974f25e3777d594e6c462885b2e0f3a6170eb899d6c388a8bb5918bf08e51",
+      "sha256": "b8a79a633cf54d0cdf3d0b8c432872edeec7c235a017fd3dc937f86579fbc9bb",
       "label": "前景紫衣商人"
     },
     {
@@ -4138,7 +4138,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Green_body.png",
-      "sha256": "a2f0574bb6da900cb1ef99d81b819af21b44a75bb835019564999394d79c400f",
+      "sha256": "cc485e37a933a814b8eda0c6c980626ef6a1f5f7446c57301a1f7491953890a9",
       "label": "街头乐手"
     },
     {
@@ -4725,7 +4725,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_Ear1.png",
-      "sha256": "f8513199d273da20bea95dc27f15caa0a0e593db0a9abc93b7398e08895329ca",
+      "sha256": "2771d1152c30624a371e78bcfefee56c69ac31a0ebbc46f0663dd32d8a257c00",
       "label": "商人耳部 1"
     },
     {
@@ -5180,7 +5180,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_ear2.png",
-      "sha256": "bd1d787dffe57da1dafb218ef30ba1a35c3a903e33a47df27c2763d15a11dc65",
+      "sha256": "80e86449827542a74fd6098837654147692ba51f02c24455be93a1362cc72f1f",
       "label": "商人耳部 2"
     },
     {
@@ -5625,7 +5625,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_ear3.png",
-      "sha256": "719beb6e703b410c935c455a072e965c3a08c96282634e1be1450c4b70ddd85c",
+      "sha256": "71ab42a2e7f85268d08abbc0db4ead3849bdfa28dd6cbf97a97e6bda0ad0d9c7",
       "label": "商人耳部 3"
     },
     {
@@ -6054,7 +6054,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_eyelid.png",
-      "sha256": "c1e0bb95fbb564754cd754f2e1587492e948beb1914a37109d82d8d723885ea0",
+      "sha256": "72cbb585a0ffc572efc55ac577db216368f1dd524a8c03a76d549f5b9ca506e2",
       "label": "商人眼皮"
     },
     {
@@ -6898,7 +6898,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Blue_Hand.png",
-      "sha256": "b09b0eaaa1d904dc948eca7d8f955678180c5d3996c639647632bb86655aeaa0",
+      "sha256": "73e991461e39444d3867ce5622ff2419b6278c2df8a995de7796133aceaaf940",
       "label": "商人手部与乐器"
     },
     {
@@ -7323,7 +7323,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Green_hand1.png",
-      "sha256": "57d318c716d6b64625595e36dba49acccaf508b0ac99da27a3b84ce4408017d5",
+      "sha256": "641b5a360e9307cadc5fd5d4ea6b75503c54558ac1a25db69050f3aa1d8235bb",
       "label": "乐手手臂 1"
     },
     {
@@ -8344,7 +8344,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Green_hand2.png",
-      "sha256": "9e2742936cd0dd9a0f44356c5d14ce2d4cd0231ce9bbc256ab546a69797df2ad",
+      "sha256": "f3a7bc2785307ac918533eb4156a60558879eff34e350e4defd257ddc163e26b",
       "label": "乐手手臂 2"
     },
     {
@@ -9801,7 +9801,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_SM_Purple.png",
-      "sha256": "5eda95f90543955a881a69608d40c48033228dc4465fec8e41c8137697be4380",
+      "sha256": "52ebb1084eca84c6ed7b19bf8ae818e99b8afcb1fcf2cb76c67b90ca12c7c1ed",
       "label": "紫袍商人"
     },
     {
@@ -10663,7 +10663,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_bar_l_octopus.png",
-      "sha256": "1ae9046104903ff47813fdced2338260930e605adce3ade3c07e5d6a6df9ddf2",
+      "sha256": "d8eb7b74e05668b1804759a4488e3194982c6c60792850a27a4ac8ea707d6868",
       "label": "小章鱼"
     },
     {
@@ -10808,7 +10808,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_boat_l.png",
-      "sha256": "2861adca13170eed846e61a50e80dcb82d994b801299048a4a0facaebb0f84a2",
+      "sha256": "9f626131a5cbd42876682d1a47e9905b6ab46688a6fc3b7bca14e84d364a972e",
       "label": "船首装饰"
     },
     {
@@ -11940,7 +11940,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_boat_man.png",
-      "sha256": "87d352a3556ef92f534edc2d3dbf5c36991fd7ea59537cc7990acaeb6826d118",
+      "sha256": "b5e08790fafd3f5227a42169fc17e52cf8a737ef1e0b422886ef977bca9d47d5",
       "label": "船员"
     },
     {
@@ -13255,7 +13255,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_buyer.png",
-      "sha256": "3e602a3c35e74f6d024911b84b13d6250a11021a61f55bb9bb755b93d2a76ff6",
+      "sha256": "da3fe5bec25c2e4b3257699c99b2c8c3cec99b929819301cbf8863830f1e6f6f",
       "label": "买家"
     },
     {
@@ -14210,7 +14210,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_couple.png",
-      "sha256": "11567b2b4049af3e8d0010e0f884bb5544b25f8705a3b6cb49af1471b49e65ae",
+      "sha256": "e741cb177213fcbb9db728a03d661b117ae039318181da1966ebe893712eed4d",
       "label": "河边两人"
     },
     {
@@ -15795,7 +15795,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_loaders.png",
-      "sha256": "4aeb69a14e08dee6797b76ef72a8b3f190381e738d4765b48e33fbdbc7afddaf",
+      "sha256": "caf6866443fbe33ada54d15213dd324c9b16e541aa84245d6ce0889f6d7ed823",
       "label": "搬运工"
     },
     {
@@ -16699,7 +16699,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_Anim_BG_seagulls.png",
-      "sha256": "f310efbd9e85610266e06baba7268df7b490a2bf3bd16e011faf7cfc6a03111c",
+      "sha256": "4c685b0516c310316f91613b1cac5d8c5dfdf52c569cbb02a66769ec84df1b35",
       "label": "海鸥"
     },
     {
@@ -16844,7 +16844,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_BG_balloon_1.png",
-      "sha256": "75720bdd417f759ec246038eb87b8d5384ddbd9130b1b423ce754ba0e7337bd4",
+      "sha256": "deb144a4bc9584093810a9082c5de6f7f5f660293db82dcfb8892ae1ce7a2333",
       "label": "热气球"
     },
     {
@@ -16989,7 +16989,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_BG_bottles.png",
-      "sha256": "6e20de956a90e0fb5c358b954119a1f9fb2c15a00d3c086eaaa862eedcd2c9ef",
+      "sha256": "a80afc5d056f582fd68d24b2f9d00dd3105cf14277596da1f8aa0181403a5489",
       "label": "摊位器皿"
     },
     {
@@ -17156,7 +17156,7 @@
         "method": "texture-coordinate alignment only; PNG unchanged"
       },
       "file": "MainMenu_BG_crowd_left.png",
-      "sha256": "a9cd2a3b041b2cc39913803fc9dd4db707d25aa498a1e2c76e31c87da8c73151",
+      "sha256": "29d87228560db26daeccd92b9047d62920a6cf2bb0cabd60d5d6c5227da8dc8c",
       "label": "左侧行人"
     },
     {
@@ -17323,7 +17323,7 @@
         "method": "texture-coordinate alignment only; PNG unchanged"
       },
       "file": "MainMenu_BG_crowd_mid.png",
-      "sha256": "3dda60d1f72de08b5ee6a5b2395b5d593f63aa18fea8b6df55852dfed6e6a679",
+      "sha256": "fdbc3d3c69029a617fbc0e951055a15f00b9f8f56f99fe0d6db950eb3d6a4d6a",
       "label": "中央行人"
     },
     {
@@ -17490,7 +17490,7 @@
         "method": "texture-coordinate alignment only; PNG unchanged"
       },
       "file": "MainMenu_BG_crowd_mid1.png",
-      "sha256": "bd395475a5d56f4c9ba7393c839fcfb79f6eac264565fb9124a61265caebbdc6",
+      "sha256": "afcafb49187507b5b07e622ec5603540ab8cfc32730ee2e090bb17ad1e15b6f9",
       "label": "集市行人"
     },
     {
@@ -17635,7 +17635,7 @@
       ],
       "alignment": null,
       "file": "MainMenu_BG_fountain.png",
-      "sha256": "b7487b273910b0c1313ee5c4c8e28cf0b14cdea63233c94d9897d29b23ed816c",
+      "sha256": "145850b4c1c2a98d1d6d13be3ec3991ddb8cacee57e439a91da0e68686929ccd",
       "label": "喷泉装饰"
     }
   ]

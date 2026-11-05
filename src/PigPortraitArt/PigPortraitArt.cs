@@ -17,7 +17,7 @@ using Object = UnityEngine.Object;
 
 namespace PigPortraitArt
 {
-    [BepInPlugin(Id, "大猪扎 · 英雄皮肤", "1.1.0")]
+    [BepInPlugin(Id, "大猪扎 · 英雄皮肤", "1.2.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "local.pigportraitart";
@@ -52,7 +52,7 @@ namespace PigPortraitArt
                 LoadManifest();
                 harmony = new Harmony(Id);
                 Patch("LoadPortraitSpriteAsync", new Type[] { typeof(CancellationToken) }, "LoadSpritePrefix", null);
-                Patch("LoadPortrait", new Type[] { typeof(bool) }, "LoadTexturePrefix", null);
+                Patch("LoadPortrait", new Type[] { typeof(bool), typeof(AssetScope?) }, "LoadTexturePrefix", null);
                 Patch("GenerateEncounterData", Type.EmptyTypes, null, "GeneratedDataPostfix");
                 Patch("LoadSkinEditSkinAsync", new Type[] { typeof(SkinEdit.ESkinPlacement) }, null, "SkinModelPostfix");
                 const string iface = "TheBazaar.Assets.Scripts.ScriptableObjectsScripts.IPortraitAssetData.";

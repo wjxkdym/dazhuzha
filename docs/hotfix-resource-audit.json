@@ -1,0 +1,13 @@
+{
+  "buildId": "26443971",
+  "previousBuildId": "26428865",
+  "cards": 1415,
+  "newCards": [],
+  "changedArtIdentityOrSize": [],
+  "allCardBundlesByteIdentical": false,
+  "decodedTexturesCompared": 1397,
+  "allDecodedCardTexturesIdentical": true,
+  "all22NewCardsPresent": true,
+  "catalogHash": "0c4efb2e5dca02944ced2e95ab15f4f9",
+  "runtimeSha256": "6a3d52e5f4cbc18f81a9ad98b76a78b5bd906a481a60641c2e646bd5e61c76eb"
+}

@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using BazaarGameShared.Domain.Cards;
@@ -15,9 +17,9 @@ using TheBazaar.Assets.Scripts.ScriptableObjectsScripts;
 
 namespace PigCardArt
 {
-    // Built against the user's installed Windows PTR assemblies; Check.ps1 verifies hooks.
+    // Built against the November 2026 Windows client. Native materials load asynchronously.
     // Hooks only presentation methods; the game's data files are never written.
-    [BepInPlugin(PluginId, "大猪扎 · 卡牌", "1.0.0")]
+    [BepInPlugin(PluginId, "大猪扎 · 卡牌", "1.2.0")]
     [BepInDependency("BazaarPlusPlus", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -35,8 +37,7 @@ namespace PigCardArt
 
         private sealed class Replacement
         {
-            internal CardAssetDataSO Original;
-            internal CardAssetDataSO Asset;
+            internal Material Original;
             internal Material Material;
         }
 
@@ -58,14 +59,20 @@ namespace PigCardArt
                     return;
                 }
                 Assembly gameAssembly = typeof(CardAssetDataSO).Assembly;
-                MethodInfo board = FindPresentationMethod(gameAssembly, "TheBazaar.Game.CardFrames.ItemVisualsController", "Setup", 5);
-                MethodInfo preview = FindPresentationMethod(gameAssembly, "TheBazaar.UI.CardPreviewItem", "UpdateCardImageMaterial", 3);
+                MethodInfo board = FindPresentationMethod(gameAssembly, "TheBazaar.Game.CardFrames.ItemVisualsController", "Setup", 5, typeof(Material));
+                MethodInfo preview = FindPresentationMethod(gameAssembly, "TheBazaar.UI.CardPreviewItem", "UpdateCardImageMaterial", 4, typeof(CardAssetDataSO));
                 previewCardData = AccessTools.Field(gameAssembly.GetType("TheBazaar.UI.CardPreviewBase", true), "_cardData");
                 if (previewCardData == null || previewCardData.FieldType != typeof(TCardBase)) throw new MissingFieldException("CardPreviewBase", "_cardData");
                 harmony = new Harmony(PluginId);
                 HarmonyMethod prefix = new HarmonyMethod(typeof(Plugin).GetMethod("ReplaceArt", BindingFlags.NonPublic | BindingFlags.Static));
                 harmony.Patch(board, prefix: prefix);
-                harmony.Patch(preview, prefix: new HarmonyMethod(typeof(Plugin).GetMethod("ReplacePreviewArt", BindingFlags.NonPublic | BindingFlags.Static)));
+                harmony.Patch(preview,
+                    prefix: new HarmonyMethod(typeof(Plugin).GetMethod("EnterPreviewContext", BindingFlags.NonPublic | BindingFlags.Static)),
+                    finalizer: new HarmonyMethod(typeof(Plugin).GetMethod("LeaveCardContext", BindingFlags.NonPublic | BindingFlags.Static)));
+                AsyncStateMachineAttribute state = (AsyncStateMachineAttribute)Attribute.GetCustomAttribute(preview, typeof(AsyncStateMachineAttribute));
+                if (state == null) throw new MissingMethodException("Preview material async state machine missing.");
+                harmony.Patch(AccessTools.Method(state.StateMachineType, "MoveNext"),
+                    transpiler: new HarmonyMethod(typeof(Plugin).GetMethod("ReplaceLoadedPreviewMaterial", BindingFlags.NonPublic | BindingFlags.Static)));
                 PatchLogicalCardContexts(gameAssembly);
                 PatchCollectionCache();
                 Logger.LogInfo("Ready: " + files.Count + " redrawn cards. Each card retains its native enchantment material, masks, colours, animation and size handling. No gameplay data is changed.");
@@ -95,7 +102,9 @@ namespace PigCardArt
             if (count != 2) throw new MissingMethodException("Expected both logical ItemVisualsController.Setup overloads.");
             MethodInfo construct = AccessTools.Method(gameAssembly.GetType("AssetLoader", true), "ConstructAndInstantiateCardVisuals", new Type[] { typeof(ITCard), typeof(GameObject), typeof(CardAssetDataSO), typeof(bool) });
             if (construct == null || construct.ReturnType != typeof(Task<GameObject>)) throw new MissingMethodException("AssetLoader", "ConstructAndInstantiateCardVisuals");
-            harmony.Patch(construct, prefix: new HarmonyMethod(typeof(Plugin).GetMethod("ReplaceConstructedArt", BindingFlags.NonPublic | BindingFlags.Static)));
+            harmony.Patch(construct,
+                prefix: new HarmonyMethod(typeof(Plugin).GetMethod("EnterCardContext", BindingFlags.NonPublic | BindingFlags.Static)),
+                finalizer: new HarmonyMethod(typeof(Plugin).GetMethod("LeaveCardContext", BindingFlags.NonPublic | BindingFlags.Static)));
         }
 
         // AsyncLocal flows into each async Setup continuation, while the finalizer restores
@@ -115,20 +124,37 @@ namespace PigCardArt
 
         private static void LeaveCardContext(string __state) { logicalCardId.Value = __state; }
 
-        private static void ReplaceConstructedArt(ITCard __0, ref CardAssetDataSO __2)
-        {
-            ReplaceWithId(ref __2, __0 == null ? null : __0.Id.ToString("D"));
-        }
-
         private static string PreviewId(object preview)
         {
             ITCard data = preview == null || previewCardData == null ? null : previewCardData.GetValue(preview) as ITCard;
             return data == null ? null : data.Id.ToString("D");
         }
 
-        private static void ReplacePreviewArt(object __instance, ref CardAssetDataSO __0)
+        private static void EnterPreviewContext(object __instance, out string __state)
         {
-            ReplaceWithId(ref __0, PreviewId(__instance));
+            __state = logicalCardId.Value;
+            logicalCardId.Value = PreviewId(__instance);
+        }
+
+        // Replace the loaded material before the game clones it and applies premium,
+        // enchantment and Tiny keywords. Never patch the shared generic asset loader.
+        private static IEnumerable<CodeInstruction> ReplaceLoadedPreviewMaterial(IEnumerable<CodeInstruction> instructions)
+        {
+            MethodInfo getResult = typeof(TaskAwaiter<Material>).GetMethod("GetResult");
+            MethodInfo replace = AccessTools.Method(typeof(Plugin), "ReplaceMaterial");
+            List<CodeInstruction> output = new List<CodeInstruction>();
+            int matches = 0;
+            foreach (CodeInstruction instruction in instructions)
+            {
+                output.Add(instruction);
+                if (instruction.Calls(getResult))
+                {
+                    output.Add(new CodeInstruction(OpCodes.Call, replace));
+                    matches++;
+                }
+            }
+            if (matches != 1) throw new MissingMethodException("Expected one preview material await result; original artwork remains active.");
+            return output;
         }
 
         private void PatchCollectionCache()
@@ -162,14 +188,14 @@ namespace PigCardArt
             return false;
         }
 
-        private static MethodInfo FindPresentationMethod(Assembly assembly, string typeName, string methodName, int count)
+        private static MethodInfo FindPresentationMethod(Assembly assembly, string typeName, string methodName, int count, Type firstParameter)
         {
             Type type = assembly.GetType(typeName, true);
             MethodInfo found = null;
             foreach (MethodInfo method in type.GetMethods(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
             {
                 ParameterInfo[] parameters = method.GetParameters();
-                if (method.Name != methodName || method.ReturnType != typeof(Task) || parameters.Length != count || parameters[0].ParameterType != typeof(CardAssetDataSO)) continue;
+                if (method.Name != methodName || method.ReturnType != typeof(Task) || parameters.Length != count || parameters[0].ParameterType != firstParameter) continue;
                 if (found != null) throw new InvalidOperationException("Ambiguous presentation method: " + typeName + "." + methodName);
                 found = method;
             }
@@ -208,39 +234,37 @@ namespace PigCardArt
             }
         }
 
-        // Positional Harmony argument works for both independently named asset parameters.
-        // Swap a cloned ScriptableObject so shared game assets remain untouched.
-        private static void ReplaceArt(ref CardAssetDataSO __0)
+        // Swap a cloned material so the game's shared addressable asset stays untouched.
+        private static void ReplaceArt(ref Material __0)
         {
-            ReplaceWithId(ref __0, logicalCardId.Value);
+            __0 = ReplaceMaterial(__0);
         }
 
-        private static void ReplaceWithId(ref CardAssetDataSO __0, string cardId)
+        private static Material ReplaceMaterial(Material original)
         {
             Plugin current = instance;
-            if (current == null || current.enabledSetting == null || !current.suiteEnabled || __0 == null) return;
-            CardAssetDataSO original = __0;
-            try { __0 = current.GetReplacement(original, cardId); }
+            string cardId = logicalCardId.Value;
+            if (current == null || current.enabledSetting == null || !current.suiteEnabled || original == null || cardId == null) return original;
+            try { return current.GetReplacement(original, cardId); }
             catch (Exception error)
             {
-                __0 = original;
-                string key = cardId ?? original.cardGUID ?? original.name;
-                if (current.failed.Add(key)) current.Logger.LogError("Using original art for " + key + ": " + error.Message);
+                if (current.failed.Add(cardId)) current.Logger.LogError("Using original art for " + cardId + ": " + error.Message);
+                return original;
             }
         }
 
-        private CardAssetDataSO GetReplacement(CardAssetDataSO original, string cardId)
+        private Material GetReplacement(Material original, string cardId)
         {
             if (original.name.StartsWith("PigCardArt/", StringComparison.Ordinal)) return original;
             Guid id;
-            if (!Guid.TryParse(cardId ?? original.cardGUID, out id)) return original;
+            if (!Guid.TryParse(cardId, out id)) return original;
             string key = id.ToString("D");
             string path;
             if (!files.TryGetValue(key, out path) || failed.Contains(key)) return original;
             string instanceId = key + "/" + original.GetInstanceID();
             Replacement cached;
-            if (replacements.TryGetValue(instanceId, out cached) && cached.Original == original && cached.Asset != null) return cached.Asset;
-            Material originalMaterial = original.cardMaterial;
+            if (replacements.TryGetValue(instanceId, out cached) && cached.Original == original && cached.Material != null) return cached.Material;
+            Material originalMaterial = original;
             if (originalMaterial == null || !originalMaterial.HasProperty("_MainTex"))
                 throw new InvalidOperationException("The current card shader has no _MainTex; this game version needs adaptation.");
             Texture2D texture;
@@ -262,23 +286,16 @@ namespace PigCardArt
                 catch { UnityEngine.Object.Destroy(texture); throw; }
             }
             Material material = null;
-            CardAssetDataSO asset = null;
             try
             {
                 material = NativeArtMaterial.Create(originalMaterial, texture);
-                asset = UnityEngine.Object.Instantiate(original);
-                asset.name = "PigCardArt/" + original.name;
-                asset.hideFlags = HideFlags.HideAndDontSave;
-                asset.cardMaterial = material;
-                asset.cardGUID = key;
-                if (cached != null) { UnityEngine.Object.Destroy(cached.Asset); UnityEngine.Object.Destroy(cached.Material); }
-                replacements[instanceId] = new Replacement { Original = original, Asset = asset, Material = material };
+                if (cached != null) UnityEngine.Object.Destroy(cached.Material);
+                replacements[instanceId] = new Replacement { Original = original, Material = material };
                 Logger.LogInfo("Art prepared: " + key + " -> " + Path.GetFileName(path));
-                return asset;
+                return material;
             }
             catch
             {
-                if (asset != null) UnityEngine.Object.Destroy(asset);
                 if (material != null) UnityEngine.Object.Destroy(material);
                 throw;
             }
@@ -289,7 +306,6 @@ namespace PigCardArt
             if (harmony != null) harmony.UnpatchSelf();
             foreach (Replacement replacement in replacements.Values)
             {
-                if (replacement.Asset != null) UnityEngine.Object.Destroy(replacement.Asset);
                 if (replacement.Material != null) UnityEngine.Object.Destroy(replacement.Material);
             }
             foreach (Texture2D texture in textures.Values) if (texture != null) UnityEngine.Object.Destroy(texture);
