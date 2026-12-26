@@ -1,5 +1,5 @@
 """Build a verified delta ZIP from complete release manifests; no game mutation."""
-import argparse,hashlib,json,shutil,zipfile
+import argparse,hashlib,json,re,shutil,zipfile
 from pathlib import Path
 from prepare_release import read,digest,safe
 
@@ -7,8 +7,16 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--base',required=True,type=Path);ap.add_argument('--release',required=True,type=Path);args=ap.parse_args()
     base=args.base.resolve();out=args.release.resolve();report=read(out/'release-report.json');version=report['version']
     full=out/('Dazhuzha-v'+version);manifest=read(full/'package-files.json');previous=read(base/'package-files.json')
-    assert previous['releaseVersion']=='1.1.0-preview.2-lossless','This updater targets the verified lossless baseline only.'
-    old={x['target']:x for x in previous['files']};name='Dazhuzha-v'+version+'-Update-from-v1.1.0-lossless';stage=out/name
+    baseline=previous['releaseVersion']
+    if not re.fullmatch(r'[0-9]+(?:\.[0-9]+){2}(?:-[A-Za-z0-9.-]+)?',baseline) or baseline==version:
+        raise ValueError('Expected a distinct release version for the base package.')
+    if previous['brand']!=manifest['brand'] or previous['schemaVersion']!=manifest['schemaVersion'] or previous.get('updatePackage'):
+        raise ValueError('Use a full package of the same brand and schema as the baseline.')
+    if len({e['target'].lower() for e in previous['files']})!=len(previous['files']):
+        raise ValueError('Duplicated target in baseline manifest.')
+    if len({e['target'].lower() for e in manifest['files']})!=len(manifest['files']):
+        raise ValueError('Duplicated target in new manifest.')
+    old={x['target']:x for x in previous['files']};name='Dazhuzha-v'+version+'-Update-from-v'+baseline;stage=out/name
     if stage.exists():raise ValueError('Use a fresh update output; existing package preserved.')
     stage.mkdir();selected=set();changed=[];retained=[]
     for entry in manifest['files']:

@@ -26,6 +26,8 @@ function Invoke-FixtureInstaller {
 }
 Write-Fixture (Join-Path $gameRoot 'TheBazaar.exe') 'dummy game marker'
 Write-Fixture (Join-Path $gameRoot 'BepInEx/core/BepInEx.dll') 'dummy loader marker'
+$doorstop=Join-Path $gameRoot 'doorstop_config.ini'
+Write-Fixture $doorstop "[General]`nenabled = false"
 Write-Fixture (Join-Path $packageRoot 'Configurator/fixture.txt') 'test payload'
 Copy-Item -LiteralPath $InstallerPath -Destination (Join-Path $packageRoot 'Install.ps1')
 $entry=[ordered]@{source='Configurator/fixture.txt';target='PigModConfigurator/fixture.txt';sha256=(Get-FileHash -LiteralPath (Join-Path $packageRoot 'Configurator/fixture.txt') -Algorithm SHA256).Hash.ToLowerInvariant();bytes=12}
@@ -41,6 +43,14 @@ Assert-Installer $rejected 'Active game process blocks installation'
 $script:fixtureGameProcess=[pscustomobject]@{Threads=@();HandleCount=0;MainWindowHandle=[IntPtr]::Zero}
 Invoke-FixtureInstaller
 Assert-Installer (Test-Path -LiteralPath (Join-Path $gameRoot $entry.target)) 'Exited zero-thread process entry does not block installation'
+$resultFile=Join-Path $packageRoot (([string][char]0x5b89)+[char]0x88c5+[char]0x7ed3+[char]0x679c+'.json')
+$warnings=@((Get-Content $resultFile -Raw -Encoding UTF8 | ConvertFrom-Json).loaderWarnings)
+Assert-Installer ($warnings.Count -eq 2) 'Incomplete preloader and disabled Doorstop both appear in installation result'
+Assert-Installer ((Get-Content $doorstop -Raw) -match 'enabled = false') 'Installer respects an explicitly disabled loader'
+Write-Fixture (Join-Path $gameRoot 'BepInEx/core/BepInEx.Preloader.dll') 'dummy preloader marker'
+Write-Fixture $doorstop "[General]`nenabled = true`n[Other]`nenabled = false"
+Invoke-FixtureInstaller
+Assert-Installer (@((Get-Content $resultFile -Raw -Encoding UTF8 | ConvertFrom-Json).loaderWarnings).Count -eq 0) 'A different disabled INI section does not flag a working loader'
 $script:fixtureGameProcess=$null
 Assert-Installer ((Get-FileHash -LiteralPath (Join-Path $gameRoot $entry.target) -Algorithm SHA256).Hash -eq $entry.sha256) 'Real installer installs UTF-8 manifest with Chinese brand'
 $settingsPath=Join-Path $gameRoot 'BepInEx/config/PigModSuite/settings.json'
@@ -75,6 +85,19 @@ Invoke-FixtureInstaller
 Assert-Installer ((Get-Content -LiteralPath $settingsPath -Raw -Encoding UTF8) -eq $customSettings) 'Incremental update preserves individual user choices'
 $installed=Get-Content -LiteralPath (Join-Path $gameRoot 'PigModConfigurator/installation.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 Assert-Installer ($installed.version -eq '1.2.0') 'Installed version follows package manifest'
+$manifest.assetPackageVersion='1.2.0'
+Write-Fixture $manifestPath ($manifest | ConvertTo-Json -Depth 6)
+$assetFile=Join-Path $fixtureRoot ('Dazhuzha-v1.2.0/'+$entry.source)
+Write-Fixture $assetFile 'invalid backup'
+Write-Fixture (Join-Path $gameRoot $entry.target) 'damaged installed file'
+$rejected=$false
+try{Invoke-FixtureInstaller}catch{if($_.Exception.Message -notlike 'Package hash mismatch:*'){throw};$rejected=$true}
+Assert-Installer $rejected 'Damaged sibling artwork is rejected before copying'
+Assert-Installer ((Get-Content (Join-Path $gameRoot $entry.target) -Raw) -eq 'damaged installed file') 'A failed repair leaves the original installation intact'
+Write-Fixture $assetFile 'updated payload'
+Invoke-FixtureInstaller
+Assert-Installer ((Get-FileHash -LiteralPath (Join-Path $gameRoot $entry.target)).Hash -eq $entry.sha256) 'Exact sibling artwork can restore a missing or damaged installed file'
+Assert-Installer ((Get-Content $settingsPath -Raw -Encoding UTF8) -eq $customSettings) 'Restoring artwork retains user selections'
 $manifest.updatePackage=$false
 Write-Fixture $manifestPath ($manifest | ConvertTo-Json -Depth 6)
 $rejected=$false

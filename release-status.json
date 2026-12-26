@@ -1,36 +1,43 @@
 {
   "brand": "大猪扎",
+  "version": "1.3.0",
+  "runtimeVersion": "1.3.0",
+  "releaseDate": "2026-12-26",
+  "baseline": "1.2.0",
+  "cards": {
+    "listed": 1444,
+    "available": 1427,
+    "disabledConcepts": 17,
+    "matchingCurrentClient": 1426,
+    "retainedLegacy": 1,
+    "added": 29,
+    "redrawnChangedOriginals": 1,
+    "updatedEligibility": {
+      "Always": 10,
+      "Never": 17,
+      "GuidOnly": 3
+    }
+  },
   "heroSkins": {
-    "completed": 176,
-    "total": 176,
-    "images": 352
+    "completed": 183,
+    "total": 183,
+    "images": 366,
+    "added": 7
   },
   "events": 242,
   "monsters": 136,
   "storage": 1,
   "mainMenuGroups": 16,
-  "version": "1.2.0",
-  "runtimeVersion": "1.2.0",
-  "cards": {
-    "listed": 1415,
-    "available": 1398,
-    "added": 22,
-    "redrawnChangedOriginals": 2
-  },
-  "catalogControls": 1986,
-  "inGameVisualVerified": false,
-  "previousReleaseVerification": {
-    "version": "1.1.0-preview.2-lossless",
-    "source": "author_report",
-    "date": "2026-10-25"
-  },
+  "mainMenuLayers": 23,
+  "catalogControls": 2022,
   "client": {
-    "resourceAuditDate": "2026-11-05",
+    "buildId": "27551845",
+    "catalogHash": "cf3a5f91b0caaf1c7c3ace15ecb22642",
+    "gameVersion": "1.0.13638-prod-windows-x64-1d386c65",
     "unity": "6000.3.27f2",
-    "catalogHash": "0c4efb2e5dca02944ced2e95ab15f4f9",
-    "runtimeSha256": "6a3d52e5f4cbc18f81a9ad98b76a78b5bd906a481a60641c2e646bd5e61c76eb",
-    "buildId": "26443971",
-    "gameVersion": "1.0.13082-prod-windows-x64-dae65d53"
+    "resourceAuditDate": "2026-12-26",
+    "gameDataSha256": "61a32a18ed3bbad2b668a3022e8055a00afbd79d8a384f379083dd881e8a40b0",
+    "runtimeSha256": "8fb1e64263de4cdb6b09fcf1bd6a0eb0b6b0ed75a41dc82fe2e66780b615c920"
   },
   "distribution": {
     "channels": [
@@ -38,46 +45,59 @@
       "github"
     ],
     "baidu": {
-      "url": "https://pan.baidu.com/s/12-WcW1WVOOy_Hkjc8BMMlQ?pwd=rb3y",
-      "code": "rb3y",
+      "url": "https://pan.baidu.com/s/1Y-psr7qzt8DSTwXW7qU8lg?pwd=5g36",
+      "code": "5g36",
       "expiration": "permanent"
     },
     "github": {
-      "url": "https://github.com/wjxkdym/dazhuzha/releases/tag/v1.2.0"
-    }
+      "url": "https://github.com/wjxkdym/dazhuzha/releases/tag/v1.3.0"
+    },
+    "assetParts": 3,
+    "deltaBase": "1.2.0"
   },
   "installer": {
     "utf8Manifest": true,
     "incrementalSupported": true,
     "preservesSettings": true
   },
-  "hotfixResourceAudit": {
-    "previousBuildId": "26428865",
-    "decodedTexturesCompared": 1397,
-    "allDecodedCardTexturesIdentical": true,
-    "all22NewCardsPresent": true
-  },
   "checks": {
-    "configuratorApi": 455,
+    "configuratorApi": 598,
     "configuration": 38,
     "skinIndex": 8,
-    "clientInterfaces": 16,
-    "installerPerPowerShell": 15
+    "clientInterfaces": 21,
+    "installerPerPowerShell": 22,
+    "displayHookIsolation": 8,
+    "mainMenuGeometry": 26
   },
   "inGameStartupVerified": true,
-  "encounterUpdate": {
-    "events": 7,
-    "monsters": 2,
-    "uniqueImages": 8,
-    "coveredEncounterRecords": 18,
-    "auditedEncounterRecords": 758,
-    "unmappedAfterUpdate": 0
-  },
+  "inGameVisualVerified": true,
   "inGameVisualVerification": {
-    "buildId": "26443971",
+    "modulesReady": 5,
     "lobby": true,
-    "encyclopediaCardGrid": true,
-    "cardPreview": true,
-    "scope": "Lobby and encyclopedia only; no match entered. Newly added encounter scenes checked against extracted originals, not exercised in a live encounter."
+    "lobbyLayersPrepared": 23,
+    "invalidVertexErrors": 0,
+    "boardHookLoaded": true,
+    "previewHookLoaded": true,
+    "encyclopedia": "BazaarPlusPlus 6.4.3",
+    "cardGrid": true,
+    "cardTooltip": true,
+    "uniqueTexturesPrepared": 218,
+    "mismatchedFiles": 0,
+    "newCardsLoaded": [
+      "00bc52ff-cb37-4d7c-8526-bfa77d6fe4dc",
+      "10371abc-b9e7-4c7f-9b4c-e30ee1036283",
+      "86f3d6f1-9822-4e05-93d8-097fab061c7d",
+      "a66ddd7d-a78c-431c-a104-794a7af54cf3",
+      "eaa1746b-602b-46b5-906c-e9b57ec79f6c",
+      "f23cb5c2-b8da-476a-85b8-262af07b29ed"
+    ],
+    "matchEntered": false
+  },
+  "encounterAudit": {
+    "eligibleRecords": 657,
+    "uniqueArtKeys": 364,
+    "verifiedOwners": 364,
+    "matchedLayerReferences": 370,
+    "unmapped": 0
   }
 }

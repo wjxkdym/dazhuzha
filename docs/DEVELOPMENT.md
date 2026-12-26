@@ -58,6 +58,20 @@ python scripts/prepare_release.py --suite '完整工作包路径' --output '发�
 
 ## 当前客户端与增量包
 
-`tests/Test-ClientCompatibility.ps1 -GamePath '游戏目录'` 检查当前游戏 IL 与编译插件，不替代实际游戏测试。v1.2.0 针对异步材质加载保留逻辑卡牌身份，并在预览获取材质后克隆替换主贴图。
+`tests/Test-ClientCompatibility.ps1 -GamePath '游戏目录'` 检查当前游戏 IL 与编译插件，不替代实际游戏测试。v1.3.0 分别验证战场与预览加载，还检查图鉴两条创建路径和原生尺寸、附魔、绘制的执行顺序。
 
 `python scripts/prepare_update.py --base '上版完整目录' --release '新版发布输出目录'` 生成增量 ZIP。增量包包含完整目标清单、变更文件和安装入口；未携带文件必须在已有安装中哈希匹配，不能用于首次安装。
+
+
+## 图鉴和界面回归检查
+
+```powershell
+node --check Configurator/web/app.js
+node tests/test_catalog_filter.js
+pwsh -File tests/Test-ClientCompatibility.ps1 -GamePath '游戏目录'
+pwsh -File tests/Test-MainMenuGeometry.ps1 -GamePath '游戏目录' -CandidatePath 'BepInEx/plugins/PigMainMenuArt/PigMainMenuArt.dll' -BaselinePath '上一公开版的 PigMainMenuArt.dll' -ReportPath 'geometry-report.json'
+```
+
+用 .NET Framework `csc.exe` 引用游戏安装中的 `BepInEx/core/0Harmony.dll` 编译 `tests/Test-CardHookIsolation.cs`。运行时依次传入游戏目录与本次编译的 `PigCardArt.dll` 的完整路径。该测试对两个独立的示例方法模拟部分初始化失败，检查回滚与另一侧的可用性。
+
+发布打包脚本使用 Python 3.11 或更高版本。使用配置器无需安装这些开发依赖。

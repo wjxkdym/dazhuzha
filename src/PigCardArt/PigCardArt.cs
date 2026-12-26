@@ -17,9 +17,9 @@ using TheBazaar.Assets.Scripts.ScriptableObjectsScripts;
 
 namespace PigCardArt
 {
-    // Built against the November 2026 Windows client. Native materials load asynchronously.
+    // Built against the 21.0 Windows client. Native materials load asynchronously.
     // Hooks only presentation methods; the game's data files are never written.
-    [BepInPlugin(PluginId, "大猪扎 · 卡牌", "1.2.0")]
+    [BepInPlugin(PluginId, "大猪扎 · 卡牌", "1.3.0")]
     [BepInDependency("BazaarPlusPlus", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
@@ -27,7 +27,8 @@ namespace PigCardArt
         private static Plugin instance;
         private ConfigEntry<bool> enabledSetting;
         private bool suiteEnabled;
-        private Harmony harmony;
+        private Harmony boardHooks;
+        private Harmony previewHooks;
         private readonly Dictionary<string, string> files = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, Replacement> replacements = new Dictionary<string, Replacement>();
@@ -58,34 +59,61 @@ namespace PigCardArt
                     Logger.LogWarning("No images available. Add PNG/JPG files listed in cards.json to art, then restart. Original artwork remains active.");
                     return;
                 }
-                Assembly gameAssembly = typeof(CardAssetDataSO).Assembly;
-                MethodInfo board = FindPresentationMethod(gameAssembly, "TheBazaar.Game.CardFrames.ItemVisualsController", "Setup", 5, typeof(Material));
-                MethodInfo preview = FindPresentationMethod(gameAssembly, "TheBazaar.UI.CardPreviewItem", "UpdateCardImageMaterial", 4, typeof(CardAssetDataSO));
-                previewCardData = AccessTools.Field(gameAssembly.GetType("TheBazaar.UI.CardPreviewBase", true), "_cardData");
-                if (previewCardData == null || previewCardData.FieldType != typeof(TCardBase)) throw new MissingFieldException("CardPreviewBase", "_cardData");
-                harmony = new Harmony(PluginId);
-                HarmonyMethod prefix = new HarmonyMethod(typeof(Plugin).GetMethod("ReplaceArt", BindingFlags.NonPublic | BindingFlags.Static));
-                harmony.Patch(board, prefix: prefix);
-                harmony.Patch(preview,
-                    prefix: new HarmonyMethod(typeof(Plugin).GetMethod("EnterPreviewContext", BindingFlags.NonPublic | BindingFlags.Static)),
-                    finalizer: new HarmonyMethod(typeof(Plugin).GetMethod("LeaveCardContext", BindingFlags.NonPublic | BindingFlags.Static)));
-                AsyncStateMachineAttribute state = (AsyncStateMachineAttribute)Attribute.GetCustomAttribute(preview, typeof(AsyncStateMachineAttribute));
-                if (state == null) throw new MissingMethodException("Preview material async state machine missing.");
-                harmony.Patch(AccessTools.Method(state.StateMachineType, "MoveNext"),
-                    transpiler: new HarmonyMethod(typeof(Plugin).GetMethod("ReplaceLoadedPreviewMaterial", BindingFlags.NonPublic | BindingFlags.Static)));
-                PatchLogicalCardContexts(gameAssembly);
-                PatchCollectionCache();
-                Logger.LogInfo("Ready: " + files.Count + " redrawn cards. Each card retains its native enchantment material, masks, colours, animation and size handling. No gameplay data is changed.");
             }
             catch (Exception error)
             {
-                if (harmony != null) harmony.UnpatchSelf();
-                Logger.LogError("Disabled after initialization error; original artwork remains active. " + error);
+                Logger.LogError("Cannot load the card artwork manifest. " + error);
+                return;
+            }
+
+            Action<string> warn = delegate(string message) { Logger.LogWarning(message); };
+            boardHooks = InstallDisplayHooks("board", PatchBoard, warn);
+            previewHooks = InstallDisplayHooks("preview", PatchPreview, warn);
+            if (previewHooks != null) PatchCollectionCache(previewHooks);
+            if (boardHooks == null && previewHooks == null)
+                Logger.LogError("Card art unavailable on both board and preview. See compatibility warnings above.");
+            else
+                Logger.LogInfo("Ready: " + files.Count + " redrawn cards. Board=" + (boardHooks != null) + ", preview=" + (previewHooks != null) + ".");
+        }
+
+        // Different owner IDs let an incompatible preview roll back all its own
+        // patches without removing the board's material and logical-ID hooks.
+        internal static Harmony InstallDisplayHooks(string surface, Action<Harmony> install, Action<string> warn)
+        {
+            Harmony hooks = new Harmony(PluginId + "." + surface);
+            try
+            {
+                install(hooks);
+                return hooks;
+            }
+            catch (Exception error)
+            {
+                hooks.UnpatchSelf();
+                warn("Card art unavailable on " + surface + ": " + error);
+                return null;
             }
         }
 
-        private void PatchLogicalCardContexts(Assembly gameAssembly)
+        private static void PatchPreview(Harmony hooks)
         {
+            Assembly game = typeof(CardAssetDataSO).Assembly;
+            MethodInfo preview = FindPresentationMethod(game, "TheBazaar.UI.CardPreviewItem", "UpdateCardImageMaterial", 4, typeof(CardAssetDataSO));
+            previewCardData = AccessTools.Field(game.GetType("TheBazaar.UI.CardPreviewBase", true), "_cardData");
+            if (previewCardData == null || previewCardData.FieldType != typeof(TCardBase)) throw new MissingFieldException("CardPreviewBase", "_cardData");
+            AsyncStateMachineAttribute state = (AsyncStateMachineAttribute)Attribute.GetCustomAttribute(preview, typeof(AsyncStateMachineAttribute));
+            if (state == null) throw new MissingMethodException("Preview material async state machine missing.");
+            hooks.Patch(preview,
+                prefix: new HarmonyMethod(typeof(Plugin), "EnterPreviewContext"),
+                finalizer: new HarmonyMethod(typeof(Plugin), "LeaveCardContext"));
+            hooks.Patch(AccessTools.Method(state.StateMachineType, "MoveNext"),
+                transpiler: new HarmonyMethod(typeof(Plugin), "ReplaceLoadedPreviewMaterial"));
+        }
+
+        private static void PatchBoard(Harmony hooks)
+        {
+            Assembly gameAssembly = typeof(CardAssetDataSO).Assembly;
+            MethodInfo board = FindPresentationMethod(gameAssembly, "TheBazaar.Game.CardFrames.ItemVisualsController", "Setup", 5, typeof(Material));
+            hooks.Patch(board, prefix: new HarmonyMethod(typeof(Plugin), "ReplaceArt"));
             Type visuals = gameAssembly.GetType("TheBazaar.Game.CardFrames.ItemVisualsController", true);
             Type clientCard = Type.GetType("BazaarGameClient.Domain.Models.Cards.Card, BazaarGameClient", true);
             int count = 0;
@@ -94,7 +122,7 @@ namespace PigCardArt
                 ParameterInfo[] p = method.GetParameters();
                 if (method.Name != "Setup" || method.ReturnType != typeof(Task) || p.Length == 0) continue;
                 if (!(p.Length == 1 && p[0].ParameterType == typeof(ITCard)) && !(p.Length == 2 && p[0].ParameterType == clientCard)) continue;
-                harmony.Patch(method,
+                hooks.Patch(method,
                     prefix: new HarmonyMethod(typeof(Plugin).GetMethod("EnterCardContext", BindingFlags.NonPublic | BindingFlags.Static)),
                     finalizer: new HarmonyMethod(typeof(Plugin).GetMethod("LeaveCardContext", BindingFlags.NonPublic | BindingFlags.Static)));
                 count++;
@@ -102,7 +130,7 @@ namespace PigCardArt
             if (count != 2) throw new MissingMethodException("Expected both logical ItemVisualsController.Setup overloads.");
             MethodInfo construct = AccessTools.Method(gameAssembly.GetType("AssetLoader", true), "ConstructAndInstantiateCardVisuals", new Type[] { typeof(ITCard), typeof(GameObject), typeof(CardAssetDataSO), typeof(bool) });
             if (construct == null || construct.ReturnType != typeof(Task<GameObject>)) throw new MissingMethodException("AssetLoader", "ConstructAndInstantiateCardVisuals");
-            harmony.Patch(construct,
+            hooks.Patch(construct,
                 prefix: new HarmonyMethod(typeof(Plugin).GetMethod("EnterCardContext", BindingFlags.NonPublic | BindingFlags.Static)),
                 finalizer: new HarmonyMethod(typeof(Plugin).GetMethod("LeaveCardContext", BindingFlags.NonPublic | BindingFlags.Static)));
         }
@@ -157,7 +185,7 @@ namespace PigCardArt
             return output;
         }
 
-        private void PatchCollectionCache()
+        private void PatchCollectionCache(Harmony hooks)
         {
             // BazaarPlusPlus 5.7 uses its own material cache in the encyclopedia.
             // It is optional; failure here must not disable the native display hooks.
@@ -169,7 +197,7 @@ namespace PigCardArt
                     Type type = assembly.GetType("BazaarPlusPlus.Patches.CollectionPanel.CollectionItemLoadArtPatch", true);
                     MethodInfo method = type.GetMethod("Prefix", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
                     if (method == null || method.ReturnType != typeof(bool) || method.GetParameters().Length != 3) throw new MissingMethodException(type.FullName, "Prefix");
-                    harmony.Patch(method, prefix: new HarmonyMethod(typeof(Plugin).GetMethod("UseNativeCollectionArt", BindingFlags.NonPublic | BindingFlags.Static)));
+                    hooks.Patch(method, prefix: new HarmonyMethod(typeof(Plugin).GetMethod("UseNativeCollectionArt", BindingFlags.NonPublic | BindingFlags.Static)));
                     Logger.LogInfo("BazaarPlusPlus: mapped cards use native preview loading to preserve per-card identity.");
                 }
                 catch (Exception error) { Logger.LogWarning("Encyclopedia compatibility unavailable: " + error.Message); }
@@ -303,7 +331,8 @@ namespace PigCardArt
 
         private void OnDestroy()
         {
-            if (harmony != null) harmony.UnpatchSelf();
+            if (previewHooks != null) previewHooks.UnpatchSelf();
+            if (boardHooks != null) boardHooks.UnpatchSelf();
             foreach (Replacement replacement in replacements.Values)
             {
                 if (replacement.Material != null) UnityEngine.Object.Destroy(replacement.Material);

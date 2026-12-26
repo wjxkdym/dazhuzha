@@ -14,7 +14,7 @@ using System.Drawing;
 
 [assembly: System.Reflection.AssemblyTitle("大猪扎配置器")]
 [assembly: System.Reflection.AssemblyProduct("大猪扎")]
-[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.3.0.0")]
 
 namespace PigModSuite
 {
@@ -122,7 +122,7 @@ namespace PigModSuite
                 try { current = File.Exists(ConfigFile) ? Normalize(Parse(File.ReadAllText(ConfigFile))) : Defaults(true); }
                 catch (Exception ex) { current = Defaults(true); warning = "现有配置无法读取，游戏会保留原图。请重新选择并保存；损坏文件会先备份。" + ex.Message; }
                 return new { settings = current, defaults = Defaults(false), revision = Revision(), gamePath = Game, configPath = ConfigFile,
-                    gameRunning = Process.GetProcessesByName("TheBazaar").Length > 0, warning = warning, version = "1.2.0" };
+                    gameRunning = Process.GetProcessesByName("TheBazaar").Length > 0, warning = warning, version = "1.3.0" };
             }
         }
         private object Save(Dictionary<string, object> request)

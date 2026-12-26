@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.3.0",
   "scope": "Completed skins from all client skin assets; exact asset identity mapping",
-  "completedSkins": 176,
-  "totalSkins": 176,
+  "completedSkins": 183,
+  "totalSkins": 183,
   "heroes": [
     {
       "hero": "Pygmalien",
@@ -4226,6 +4226,174 @@
         0.07017543859649122,
         0.9736842105263158,
         0.9098883572567783
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Pygmalien",
+      "label": "甜蜜十四行诗皮格马利翁",
+      "configId": "Skin_PYG_14a",
+      "assetName": "Skin_PYG_14a_SkinData",
+      "internalName": "Skin_PYG_14a",
+      "spriteName": "Skin_PYG_14a_Portrait",
+      "file": "Skin_PYG_14a_Portrait__pig.png",
+      "sha256": "574f5e6fb5e2e729d2152d406511beb2037f85ff49ead929a457c19745d205a0",
+      "fullFile": "Skin_PYG_14a_StoreImage__pig.png",
+      "fullSha256": "22c13a30515d12712c8e955f87d40e8b9f9ab2d574e1aad0c8d732fb599d02bd",
+      "portraitPixelsPerUnit": 342.59250851305336,
+      "portraitPivot": [
+        0.48559298100788034,
+        0.5038406045037265
+      ],
+      "fullContent": [
+        0.07894736842105263,
+        0.024720893141945772,
+        0.8500797448165869,
+        0.960127591706539
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Stelle",
+      "label": "奠基人斯黛尔",
+      "configId": "Skin_STE_23a",
+      "assetName": "Skin_STE_23a_SkinData",
+      "internalName": "Skin_STE_23a",
+      "spriteName": "Skin_STE_23a_Portrait",
+      "file": "Skin_STE_23a_Portrait__pig.png",
+      "sha256": "b7bf0f62c43be0c90dfc09f5f27bb733bce8336dcecf428c7d88355101e1fe2f",
+      "fullFile": "Skin_STE_23a_full__pig.png",
+      "fullSha256": "acc2dac2f168c6a4471129e6d4069f90ebd22841eabe11f1fa2f4688b9a9d26d",
+      "portraitPixelsPerUnit": 381.6895306859206,
+      "portraitPivot": [
+        0.4996012759170654,
+        0.5152321236303756
+      ],
+      "fullContent": [
+        0.12200956937799043,
+        0.006379585326953748,
+        0.7488038277511961,
+        0.9840510366826156
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Jules",
+      "label": "野孩子朱尔斯",
+      "configId": "Skin_JUL_16a",
+      "assetName": "Skin_JUL_16a_SkinData",
+      "internalName": "Skin_JUL_16a",
+      "spriteName": "Skin_JUL_16a_Portrait",
+      "file": "Skin_JUL_16a_Portrait__pig.png",
+      "sha256": "d93a28455faabc712f4013b4ca65b08471c001b8ce85d4ed34feecbef07bdffb",
+      "fullFile": "Skin_JUL_16a_StoreImage__pig.png",
+      "fullSha256": "5212810d09c4d7b6e6f77fe4c06b0addeac02b691b7f59acc8e114a1b246db71",
+      "portraitPixelsPerUnit": 379.02912621359224,
+      "portraitPivot": [
+        0.464579365448042,
+        0.44984205880986666
+      ],
+      "fullContent": [
+        0.008771929824561403,
+        0.007177033492822967,
+        0.9848484848484849,
+        0.9768740031897927
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Jules",
+      "label": "奠基人朱尔斯",
+      "configId": "Skin_JUL_19a",
+      "assetName": "Skin_JUL_19a_SkinData",
+      "internalName": "Skin_JUL_19a",
+      "spriteName": "Skin_JUL_19a_Portrait",
+      "file": "Skin_JUL_19a_Portrait__pig.png",
+      "sha256": "ef10e32e0ab5f816e4d016ba8164facd14c03b1df77ad31d254352da3fb4653a",
+      "fullFile": "Skin_JUL_19a_full__pig.png",
+      "fullSha256": "407e8c696b356bc6e77c4238f8209ae6b9450eb54279567d94cb78046fbb1d16",
+      "portraitPixelsPerUnit": 358.9599027946537,
+      "portraitPivot": [
+        0.490526063861742,
+        0.5077710015677657
+      ],
+      "fullContent": [
+        0.18181818181818182,
+        0.014354066985645933,
+        0.6188197767145136,
+        0.9728867623604466
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Mak",
+      "label": "奠基人马克",
+      "configId": "Skin_MAK_22a",
+      "assetName": "Skin_MAK_22a_SkinData",
+      "internalName": "Skin_MAK_22a",
+      "spriteName": "Skin_MAK_22a_Portrait",
+      "file": "Skin_MAK_22a_Portrait__pig.png",
+      "sha256": "f0fab7d4ce034f23331b9a82ba1c89e1a6285e6386e3a86f680d0eaf38f28094",
+      "fullFile": "Skin_MAK_22a_full__pig.png",
+      "fullSha256": "cb24699736faac7573618a04c99e270f35be27694db849d2c3b17f668f6a466d",
+      "portraitPixelsPerUnit": 368.0,
+      "portraitPivot": [
+        0.4984051036682616,
+        0.5028658293460925
+      ],
+      "fullContent": [
+        0.08293460925039872,
+        0.01594896331738437,
+        0.7711323763955343,
+        0.967304625199362
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "Karnok",
+      "label": "奠基人卡诺克",
+      "configId": "Skin_KAR_05a",
+      "assetName": "Skin_KAR_05a_SkinData",
+      "internalName": "Skin_KAR_05a",
+      "spriteName": "Skin_KAR_05a_Portrait",
+      "file": "Skin_KAR_05a_Portrait__pig.png",
+      "sha256": "a905caf0240ad67cbc1ca5cb49eaa177b9f15ca419eeaf1d64f31fe585449321",
+      "fullFile": "Skin_KAR_05a_full__pig.png",
+      "fullSha256": "c58eea8bf50924cf4d90491aa864e4cea7360139fe7c7c9953110ea38a1bd5d6",
+      "portraitPixelsPerUnit": 366.22222222222223,
+      "portraitPivot": [
+        0.5015948963317385,
+        0.503438995215311
+      ],
+      "fullContent": [
+        0.028708133971291867,
+        0.006379585326953748,
+        0.9657097288676236,
+        0.988835725677831
+      ],
+      "isCreatureForm": false
+    },
+    {
+      "hero": "The Dragons",
+      "label": "奠基人双龙",
+      "configId": "Skin_DRA_03a",
+      "assetName": "Skin_DRA_03a_SkinData",
+      "internalName": "Skin_DRA_03a",
+      "spriteName": "Skin_DRA_03a_Portrait",
+      "file": "Skin_DRA_03a_Portrait__pig.png",
+      "sha256": "413784d4500c0c556cfc66e10c3784fd49c3e38e8991db499a6b68c185c0b2ff",
+      "fullFile": "Skin_DRA_03a_full__pig.png",
+      "fullSha256": "3d1c00480d596b80b83980d1fbef845a7f0de535e23c53c07c42299848d2f227",
+      "portraitPixelsPerUnit": 363.64664310954066,
+      "portraitPivot": [
+        0.49760765550239233,
+        0.5116855743599281
+      ],
+      "fullContent": [
+        0.04784688995215311,
+        0.001594896331738437,
+        0.8827751196172249,
+        0.9952153110047847
       ],
       "isCreatureForm": false
     }

@@ -18,9 +18,37 @@ state=request('api/state');defaults=state['defaults'];catalog=request('catalog.j
 check('Dazhuzha brand is shown', '大猪扎' in request('index.html').decode('utf-8'))
 check('brand logo is served',request('dazhuzha-logo.png')[:8]==b'\x89PNG\r\n\x1a\n')
 check('brand icon is served',request('dazhuzha-icon.png')[:8]==b'\x89PNG\r\n\x1a\n')
-check('1415 cards, 1398 selectable',len([x for x in items if x['module']=='cards'])==1415 and len(cards)==1398)
-check('1986 unique catalog controls',len(items)==len({i['id'] for i in items})==1986)
-updated=json.loads((ROOT/'docs/card-update-1.2.0.json').read_text('utf-8'))['cards']
+check('Configurator and catalog versions agree',state['version']==catalog['version']=='1.3.0')
+check('1444 cards, 1427 selectable',len([x for x in items if x['module']=='cards'])==1444 and len(cards)==1427)
+check('2022 unique catalog controls',len(items)==len({i['id'] for i in items})==2022)
+token_ids = ['cards:4889700a-9a3b-4edc-bccb-b2c5b849d917', 'cards:e6f12eee-31a5-4295-a4fc-702446d0c46e']
+tokens = [next(card for card in cards if card['id'] == key) for key in token_ids]
+check('Pip uses a separate image and preview from Reroll Token', tokens[0]['parts'][0]['pig'] != tokens[1]['parts'][0]['pig'])
+for key in token_ids:
+    choice = copy.deepcopy(defaults)
+    choice['items'][key] = False
+    check(key+' can be disabled independently', request('api/validate',choice)['items'] == {key: False})
+for kind in ('original','pig'):
+    check('Reroll token preview '+kind,request('previews/'+tokens[1]['parts'][0][kind])[:4]==b'RIFF')
+changes=json.loads((ROOT/'docs/card-update-1.3.0.json').read_text('utf-8'))
+updated=changes['cards']
+for eligibility, label, total in [('Never','不参与常规生成',17),('GuidOnly','指定来源生成',3)]:
+    subset={'cards:'+r['id'] for r in updated if r['spawningEligibility']==eligibility}
+    check('Explain '+eligibility+' records without changing card availability',len(subset)==total and sum(x['id'] in subset and label in x.get('reason','') for x in cards)==total)
+check('30 cards and seven skins match the release filter', {i['id'] for i in items if i.get('updatedIn') == catalog['version']} == {'cards:'+x['id'] for x in updated}|{'heroes:'+x['id'] for x in changes['skins']} and len(updated)==30 and len(changes['skins'])==7)
+check('Update filter available',b'value="updated"' in request('index.html') and b'matchesStatus' in request('app.js'))
+tickets=[i for i in cards if i['english']=='Golden Ticket' and i.get('updatedIn')==catalog['version']]
+check('Two Golden Tickets have different sizes and previews', {i['size'] for i in tickets}=={'Small','Medium'} and len({i['parts'][0]['pig'] for i in tickets})==2 and {i['label'] for i in tickets}=={'黄金门票'})
+for row in updated+changes['skins']:
+    key=('heroes:' if 'assetName' in row else 'cards:')+row['id']
+    opt=copy.deepcopy(defaults);opt['items'][key]=False
+    check('Independent updated entry '+key,request('api/validate',opt)['items']=={key:False})
+    if 'assetName' in row:
+        item=next(x for x in items if x['id']==key)
+        check('New paired skin '+key,len(item['parts'])==2 and item['available'] and bool(item.get('reason'))==(row['fullReference']=='bust'))
+        for part in item['parts']:
+            check('Skin reference '+key+' '+part['label'],request('previews/'+part['original'])[:4]==b'RIFF')
+updated+=json.loads((ROOT/'docs/card-update-1.2.0.json').read_text('utf-8'))['cards']
 for update in updated:
     item=next(x for x in cards if x['id']=='cards:'+update['id'])
     for kind in ('original','pig'):
@@ -35,7 +63,7 @@ for encounter in encounters:
     choice=copy.deepcopy(defaults);choice['items'][key]=False
     check('individual encounter can be disabled '+key,request('api/validate',choice)['items']=={key:False})
 heroes=[x for x in items if x['module']=='heroes']
-check('176 distinct hero skin controls',len(heroes)==176)
+check('183 distinct hero skin controls',len(heroes)==183)
 ready=[x for x in heroes if x['available']]
 check('completed skin pairs are selectable',len(ready)>=21)
 for h in ready:
@@ -48,7 +76,7 @@ if pending:
     hprofile=copy.deepcopy(defaults);hprofile['items'][pending[0]['id']]=True
     request('api/validate',hprofile,status=400);checks.append('pending skin cannot be enabled')
 else:
-    check('all 176 skin pairs available',len(ready)==176)
+    check('all 183 skin pairs available',len(ready)==183)
     hprofile=copy.deepcopy(defaults);hprofile['items'][ready[-1]['id']]=False
     check('last completed skin can be independently disabled',request('api/validate',hprofile)['items']==hprofile['items'])
 

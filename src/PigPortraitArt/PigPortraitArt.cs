@@ -17,7 +17,7 @@ using Object = UnityEngine.Object;
 
 namespace PigPortraitArt
 {
-    [BepInPlugin(Id, "大猪扎 · 英雄皮肤", "1.2.0")]
+    [BepInPlugin(Id, "大猪扎 · 英雄皮肤", "1.3.0")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public const string Id = "local.pigportraitart";

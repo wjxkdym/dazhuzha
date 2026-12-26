@@ -22,6 +22,7 @@ def main():
     if stage.exists():raise ValueError('Use a fresh output directory; existing release is preserved.')
     out.mkdir(parents=True,exist_ok=True);stage.mkdir()
     selected={};art_hashes={};catalog=read(suite/'Configurator/catalog.json')
+    if catalog['version']!=status['runtimeVersion']:raise ValueError('Configurator build and release disagree')
     def add(rel):
         p=safe(suite,rel)
         if not p.is_file():raise FileNotFoundError(rel)
@@ -30,10 +31,15 @@ def main():
         prefix='BepInEx/plugins/'+name+'/'
         add(prefix+name+'.dll');add(prefix+manifest)
         data=read(suite/(prefix+manifest));rows=data[key] if key else [data]
+        if name=='PigCardArt':
+            assert len(rows)==status['cards']['listed'] and sum(bool(r['enabled']) for r in rows)==status['cards']['available']
+            assert len({r['cardId'] for r in rows})==len(rows)
+        if name in ('PigCardArt','PigPortraitArt'):assert data['version']==status['runtimeVersion']
         for row in rows:
             for field,hfield in [('file','sha256'),('fullFile','fullSha256')]:
                 if field not in row:continue
                 rel=prefix+('art/' if key else '')+row[field]
+                if rel in art_hashes and art_hashes[rel]!=row[hfield]:raise ValueError('Conflicting hashes for '+rel)
                 add(rel);art_hashes[rel]=row[hfield]
     for p in (suite/'Configurator/web').iterdir():
         if p.is_file() and p.suffix in {'.html','.css','.js','.png','.ico'}:add(p.relative_to(suite).as_posix())
@@ -43,6 +49,9 @@ def main():
             for key in ['original','pig']:
                 if part.get(key):add('Configurator/previews/'+part[key])
     add('Open-PigModConfigurator.cmd')
+    for rel,src in selected.items():
+        if rel in art_hashes or rel.startswith('Configurator/previews/'):continue
+        if (REPO/rel).is_file() and digest(src)!=digest(REPO/rel):raise ValueError('Stale build or catalog: '+rel)
     hero_rows=read(suite/'BepInEx/plugins/PigPortraitArt/portraits.json')['heroes']
     ready=[x for x in catalog['items'] if x['module']=='heroes' and x['available']]
     assert len(hero_rows)==len(ready)==status['heroSkins']['completed']
@@ -69,7 +78,8 @@ def main():
     shutil.copytree(REPO/'docs',stage/'docs')
     (stage/'package-files.json').write_text(json.dumps({'schemaVersion':1,'version':status['runtimeVersion'],'brand':'大猪扎','releaseVersion':version,'files':records},ensure_ascii=False,indent=2),'utf-8')
     expected={r['source']:r for r in records}
-    assert not any(p.name in {'installation.json','settings.json'} for p in stage.rglob('*'))
+    assert not any(p.name in {'installation.json','settings.json','安装结果.json'} or p.suffix.lower() in {'.log','.pdb'} for p in stage.rglob('*'))
+    assert len({r['target'].lower() for r in records})==len(records)
     limit=int(1.5*1024**3);core=[];groups=[];current=[];size=0
     for p in sorted(stage.rglob('*')):
         if not p.is_file():continue
@@ -101,7 +111,7 @@ def main():
     assert set(expected).issubset(verified)
     (out/'SHA256SUMS.txt').write_text(''.join(a['sha256']+'  '+a['file']+'\n' for a in archives),'utf-8')
     shutil.copy2(REPO/'RELEASE_NOTES.md',out/'RELEASE_NOTES.md')
-    report={'version':version,'brand':'大猪扎','heroSkins':status['heroSkins'],'catalogControls':len(catalog['items']),'runtimeArtworksVerified':len(art_hashes),'allArchiveFilesVerified':count,'privateStateExcluded':True,'originalPngBytesPreserved':True,'archives':archives,'publishedToGitHub':False,'inGameVisualVerified':False}
+    report={'version':version,'brand':'大猪扎','heroSkins':status['heroSkins'],'cards':status['cards'],'catalogControls':len(catalog['items']),'runtimeArtworksVerified':len(art_hashes),'payloadFiles':len(records),'allArchiveFilesVerified':count,'privateStateExcluded':True,'originalPngBytesPreserved':True,'archives':archives,'clientBuildId':status['client']['buildId'],'inGameVisualVerified':status.get('inGameVisualVerified',False),'inGameVisualVerification':status.get('inGameVisualVerification',{})}
     (out/'release-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf-8')
     print(json.dumps(report,ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

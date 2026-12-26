@@ -20,10 +20,32 @@ Assert-Closed
 if(-not (Test-Path -LiteralPath (Join-Path $suiteGame 'TheBazaar.exe'))){throw 'Invalid game directory'}
 if(-not (Test-Path -LiteralPath (Join-Path $suiteGame 'BepInEx/core/BepInEx.dll'))){throw 'BepInEx must already be installed. This package does not replace the game loader.'}
 if(Get-ActiveSuiteProcess 'PigModConfigurator'){throw 'Close Pig Mod Configurator before installing.'}
+$loaderWarnings=@()
+if(-not (Test-Path -LiteralPath (Join-Path $suiteGame 'BepInEx/core/BepInEx.Preloader.dll') -PathType Leaf)){
+ $loaderWarnings+='BepInEx.Preloader.dll is missing. Repair your BepInEx 5 installation in this game directory.'
+}
+$doorstopConfig=Join-Path $suiteGame 'doorstop_config.ini'
+if(Test-Path -LiteralPath $doorstopConfig -PathType Leaf){
+ $loaderSection=''
+ foreach($line in [IO.File]::ReadAllLines($doorstopConfig)){
+  if($line -match '^\s*\[([^\]]+)\]'){ $loaderSection=$Matches[1].Trim() }
+  if($loaderSection -in @('General','UnityDoorstop') -and $line -match '^\s*enabled\s*=\s*false\s*(?:[;#].*)?$'){
+   $loaderWarnings+='Doorstop is disabled in this game directory. Check your existing mod loader if all artwork is original.'
+   break
+  }
+ }
+}
+foreach($warning in $loaderWarnings){Write-Warning $warning}
 $suiteManifest=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'package-files.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if($suiteManifest.schemaVersion -ne 1){throw 'Unsupported package manifest'}
 $suiteVersion=[string]$suiteManifest.version
 if(-not $suiteVersion){throw 'Package version missing'}
+$assetPackageRoot=$null
+if($suiteManifest.updatePackage -eq $true -and $suiteManifest.assetPackageVersion){
+ $assetVersion=[string]$suiteManifest.assetPackageVersion
+ if($assetVersion -notmatch '^[0-9]+\.[0-9]+\.[0-9]+$'){throw 'Invalid asset package version'}
+ $assetPackageRoot=Join-Path (Split-Path -Parent $PSScriptRoot) ('Dazhuzha-v'+$assetVersion)
+}
 $suiteAllowed=@('PigCardArt','PigEncounterArt','PigPortraitArt','PigStorageArt','PigMainMenuArt')
 function Resolve-Target([string]$Relative){
  $resolved=[IO.Path]::GetFullPath((Join-Path $suiteGame $Relative))
@@ -32,6 +54,11 @@ function Resolve-Target([string]$Relative){
  $allowed=$normalized.StartsWith('PigModConfigurator/') -or $normalized.StartsWith('BepInEx/config/PigModSuite/') -or $normalized -eq 'Open-PigModConfigurator.cmd'
  foreach($plugin in $suiteAllowed){if($normalized.StartsWith('BepInEx/plugins/'+$plugin+'/')){$allowed=$true}}
  if(-not $allowed){throw ('Unexpected install target: '+$Relative)}
+ return $resolved
+}
+function Resolve-PackageSource([string]$Root,[string]$Relative){
+ $resolved=[IO.Path]::GetFullPath((Join-Path $Root $Relative))
+ if(-not $resolved.StartsWith([IO.Path]::GetFullPath($Root)+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Source escapes package'}
  return $resolved
 }
 function Legacy-Enabled([string]$File,[string]$Key){
@@ -52,12 +79,14 @@ $suiteSkipped=0
 Write-Output 'Checking package and existing files...'
 foreach($entry in $suiteManifest.files){
  $target=Resolve-Target $entry.target
- $source=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot $entry.source))
- if(-not $source.StartsWith([IO.Path]::GetFullPath($PSScriptRoot)+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Source escapes package'}
- if(-not (Test-Path -LiteralPath $source)){
+ $source=Resolve-PackageSource $PSScriptRoot $entry.source
+ if(-not (Test-Path -LiteralPath $source -PathType Leaf)){
   if($suiteManifest.updatePackage -eq $true -and (Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq $entry.sha256){$suiteSkipped++;continue}
-  if($suiteManifest.updatePackage -eq $true){throw ('Update requires the previous complete installation. Download the full package; missing or different file: '+$entry.target)}
-  throw ('Missing package file: '+$entry.source)
+  if($assetPackageRoot){
+   $source=Resolve-PackageSource $assetPackageRoot $entry.source
+   if(-not (Test-Path -LiteralPath $source -PathType Leaf)){throw ("Extract all v$assetVersion Assets ZIPs beside this update and retry. Missing or changed: "+$entry.target)}
+  }elseif($suiteManifest.updatePackage -eq $true){throw ('Update requires the previous complete installation. Download the full package; missing or different file: '+$entry.target)}
+  else{throw ('Missing package file: '+$entry.source)}
  }
  if((Test-Path -LiteralPath $target) -and (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -eq $entry.sha256){$suiteSkipped++;continue}
  if((Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash -ne $entry.sha256){throw ('Package hash mismatch: '+$entry.source)}
@@ -105,6 +134,6 @@ try{
 }
 # Allows the package's launch shortcut to reopen this installation too.
 $suiteInstallation | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'Configurator/installation.json') -Encoding UTF8
-$suiteResult=[ordered]@{version=$suiteVersion;installedAt=(Get-Date).ToString('o');gamePath=$suiteGame;backup=$suiteBackup;changedFiles=$suitePlan.Count;unchangedVerifiedFiles=$suiteSkipped;configPreserved=$true;configurator=(Join-Path $suiteGame 'PigModConfigurator/PigModConfigurator.exe');inGameVisualVerified=$false}
+$suiteResult=[ordered]@{version=$suiteVersion;installedAt=(Get-Date).ToString('o');gamePath=$suiteGame;backup=$suiteBackup;changedFiles=$suitePlan.Count;unchangedVerifiedFiles=$suiteSkipped;configPreserved=$true;loaderWarnings=$loaderWarnings;configurator=(Join-Path $suiteGame 'PigModConfigurator/PigModConfigurator.exe');inGameVisualVerified=$false}
 $suiteResult | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot '安装结果.json') -Encoding UTF8
 $suiteResult | ConvertTo-Json -Depth 5

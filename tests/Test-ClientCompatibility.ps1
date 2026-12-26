@@ -7,6 +7,14 @@ $built=[Mono.Cecil.AssemblyDefinition]::ReadAssembly((Join-Path $repo 'BepInEx/p
 $checks=[Collections.Generic.List[string]]::new()
 function Assert-Client([bool]$Condition,[string]$Name){if(-not $Condition){throw $Name};$checks.Add($Name)}
 function Type-Named([string]$Name){@($runtime.MainModule.Types | Where-Object Name -eq $Name)[0]}
+function Get-AsyncCalls([string]$ClassName,[string]$MethodName){
+ $root=Type-Named $ClassName
+ foreach($type in $root.NestedTypes|Where-Object {$_.Name.StartsWith('<'+$MethodName+'>d__')}){
+  foreach($method in $type.Methods|Where-Object Name -eq 'MoveNext'){
+   $method.Body.Instructions|Where-Object {$_.OpCode.Name -in 'call','callvirt','newobj'}|ForEach-Object {$_.Operand.ToString()}
+  }
+ }
+}
 function Method-Matching($Type,[string]$Name,[string[]]$ParameterTypes){
  $signature=$ParameterTypes -join '|'
  @($Type.Methods|Where-Object {$_.Name -eq $Name -and (($_.Parameters.ParameterType.FullName) -join '|') -eq $signature})
@@ -23,6 +31,18 @@ try{
  $move=@($state.Methods|Where-Object Name -eq 'MoveNext')[0]
  $awaits=@($move.Body.Instructions|Where-Object {$_.Operand -and $_.Operand.ToString() -eq '!0 System.Runtime.CompilerServices.TaskAwaiter`1<UnityEngine.Material>::GetResult()'})
  Assert-Client ($awaits.Count -eq 1) 'Preview transpiler has one exact material await insertion point'
+ $tile=@(Get-AsyncCalls 'AtlasItemTileView' 'SpawnCard')
+ $slot=@(Get-AsyncCalls 'AtlasCardSlot' 'Spawn')
+ $loader=@(Get-AsyncCalls 'AssetLoader' 'InstantiateUICardAsync')
+ $loadArt=@(Get-AsyncCalls 'CardPreviewItem' 'LoadArt')
+ $mat=(Get-AsyncCalls 'CardPreviewItem' 'UpdateCardImageMaterial') -join ' '
+ $instance='AssetLoader::InstantiateUICardAsync\(BazaarGameShared.Domain.Cards.TCardInstance,'
+ $template='AssetLoader::InstantiateUICardAsync\(BazaarGameShared.Domain.Cards.TCardBase,'
+ Assert-Client (($tile -match $instance).Count -eq 1 -and ($tile -match 'CardPreviewBase::Show\(').Count -eq 1) 'Atlas item tile loads and shows a card instance'
+ Assert-Client (($slot -match $template).Count -eq 1 -and ($slot -match $instance).Count -eq 1 -and ($slot -match 'CardPreviewBase::Show\(').Count -eq 1) 'Atlas slots use the instance and template paths'
+ Assert-Client (($loader -match 'CardPreviewBase::SetUp\(').Count -eq 2) 'Both Atlas loading paths set up the native preview'
+ Assert-Client (($loadArt -match 'CardPreviewItem::UpdateCardImageMaterial\(').Count -eq 1) 'Item art is rendered through the patched material method'
+ Assert-Client ($mat -match 'Material>::GetResult\(\).*Material::\.ctor\(UnityEngine.Material\).*::SetIsTiny\(.*::ApplyEnchantment\(.*Graphic::set_material\(') 'Native sizing and enchantments run after the preview hook and before drawing'
  Assert-Client (@((Type-Named 'CardPreviewBase').Fields|Where-Object {$_.Name -eq '_cardData' -and $_.FieldType.FullName -eq 'BazaarGameShared.Domain.Cards.TCardBase'}).Count -eq 1) 'Preview resolves logical card ID rather than shared ArtKey'
  Assert-Client (@(Method-Matching (Type-Named 'AssetLoader') 'ConstructAndInstantiateCardVisuals' @('BazaarGameShared.Domain.Cards.ITCard','UnityEngine.GameObject','TheBazaar.Assets.Scripts.ScriptableObjectsScripts.CardAssetDataSO','System.Boolean')).Count -eq 1) 'Collection construction identity context exists'
  Assert-Client (@(Method-Matching $v 'ShowEnchantment' @('System.Nullable`1<BazaarGameShared.Domain.Core.Types.EEnchantmentType>')).Count -eq 1) 'Native live enchantment updates remain present'

@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 
 namespace PigMainMenuArt
 {
-    [BepInPlugin("local.pigmainmenuart", "大猪扎 · 主界面", "1.0.0")]
+    [BepInPlugin("local.pigmainmenuart", "大猪扎 · 主界面", "1.0.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         private readonly Dictionary<string, Layer> layers = new Dictionary<string, Layer>(StringComparer.Ordinal);
@@ -98,10 +98,18 @@ namespace PigMainMenuArt
                 result = Sprite.Create(layer.texture, new Rect(0, 0, layer.texture.width, layer.texture.height), new Vector2(original.pivot.x / rect.width, original.pivot.y / rect.height), original.pixelsPerUnit * layer.texture.width / rect.width, 0, SpriteMeshType.FullRect);
                 result.name = "PigMainMenuArt/" + original.name;
                 result.hideFlags = HideFlags.HideAndDontSave;
-                // Preserve the native mesh, including animation joint positions. A quad
-                // replacement would break the SpriteSkin animation of these layers.
-                result.OverrideGeometry(positions, indices);
+                // Sprite.vertices uses local units, but OverrideGeometry expects pixels
+                // in Sprite.rect space. Copy the native buffers directly so negative
+                // local positions and SpriteSkin joint alignment remain unchanged.
+                result.SetVertexCount(positions.Length);
                 CopyChannel<Vector3>(original, result, VertexAttribute.Position);
+                NativeArray<ushort> copiedIndices = new NativeArray<ushort>(indices.Length, Allocator.Temp);
+                try
+                {
+                    for (int i = 0; i < indices.Length; i++) copiedIndices[i] = indices[i];
+                    result.SetIndices(copiedIndices);
+                }
+                finally { copiedIndices.Dispose(); }
                 CopyChannel<Vector3>(original, result, VertexAttribute.Normal);
                 CopyChannel<Vector4>(original, result, VertexAttribute.Tangent);
                 CopyChannel<Color32>(original, result, VertexAttribute.Color);
@@ -122,6 +130,7 @@ namespace PigMainMenuArt
                     CopyChannel<BoneWeight>(original, result, VertexAttribute.BlendWeight);
                     if (result.GetBones().Length != bones.Length || result.GetBindPoses().Length != original.GetBindPoses().Length || !result.HasVertexAttribute(VertexAttribute.BlendWeight)) throw new InvalidDataException("Incomplete copied skin data");
                 }
+                VerifyGeometry(original, result, indices, coordinates);
                 Logger.LogInfo("Prepared " + original.name + ": " + positions.Length + " original vertices, " + bones.Length + " original bones.");
             }
             catch (Exception ex)
@@ -144,6 +153,44 @@ namespace PigMainMenuArt
                 to.SetVertexAttribute(channel, copy);
             }
             finally { copy.Dispose(); }
+        }
+        private static void VerifyGeometry(Sprite original, Sprite result, ushort[] expectedIndices, JArray coordinates)
+        {
+            if (result.GetVertexCount() != original.GetVertexCount()) throw new InvalidDataException("Copied vertex count differs");
+            ushort[] actualIndices = result.triangles;
+            if (actualIndices.Length != expectedIndices.Length) throw new InvalidDataException("Copied triangle count differs");
+            for (int i = 0; i < actualIndices.Length; i++)
+                if (actualIndices[i] != expectedIndices[i]) throw new InvalidDataException("Copied triangle indices differ");
+            VerifyChannel<Vector3>(original, result, VertexAttribute.Position);
+            VerifyChannel<Vector3>(original, result, VertexAttribute.Normal);
+            VerifyChannel<Vector4>(original, result, VertexAttribute.Tangent);
+            VerifyChannel<Color32>(original, result, VertexAttribute.Color);
+            for (int channel = (int)VertexAttribute.TexCoord1; channel <= (int)VertexAttribute.TexCoord7; channel++) VerifyChannel<Vector2>(original, result, (VertexAttribute)channel);
+            NativeSlice<Vector2> actualUv = result.GetVertexAttribute<Vector2>(VertexAttribute.TexCoord0);
+            if (actualUv.Length != coordinates.Count) throw new InvalidDataException("Copied UV count differs");
+            for (int i = 0; i < actualUv.Length; i++)
+                if (actualUv[i].x != (float)coordinates[i][0] || actualUv[i].y != (float)coordinates[i][1]) throw new InvalidDataException("Copied UV values differ");
+            SpriteBone[] expectedBones = original.GetBones(), actualBones = result.GetBones();
+            if (actualBones.Length != expectedBones.Length) throw new InvalidDataException("Copied bone count differs");
+            for (int i = 0; i < actualBones.Length; i++)
+                if (!actualBones[i].Equals(expectedBones[i])) throw new InvalidDataException("Copied bone data differs");
+            if (expectedBones.Length > 0)
+            {
+                VerifyChannel<BoneWeight>(original, result, VertexAttribute.BlendWeight);
+                NativeArray<Matrix4x4> expectedBindPoses = original.GetBindPoses(), actualBindPoses = result.GetBindPoses();
+                if (actualBindPoses.Length != expectedBindPoses.Length) throw new InvalidDataException("Copied bind pose count differs");
+                for (int i = 0; i < actualBindPoses.Length; i++)
+                    if (!actualBindPoses[i].Equals(expectedBindPoses[i])) throw new InvalidDataException("Copied bind poses differ");
+            }
+        }
+        private static void VerifyChannel<T>(Sprite original, Sprite result, VertexAttribute channel) where T : struct
+        {
+            if (!original.HasVertexAttribute(channel)) return;
+            if (!result.HasVertexAttribute(channel)) throw new InvalidDataException("Missing copied channel: " + channel);
+            NativeSlice<T> expected = original.GetVertexAttribute<T>(channel), actual = result.GetVertexAttribute<T>(channel);
+            if (actual.Length != expected.Length) throw new InvalidDataException("Copied channel length differs: " + channel);
+            for (int i = 0; i < actual.Length; i++)
+                if (!EqualityComparer<T>.Default.Equals(actual[i], expected[i])) throw new InvalidDataException("Copied channel differs: " + channel);
         }
         private void OnDestroy()
         {

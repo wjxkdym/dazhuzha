@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "modules": [
     {
       "id": "cards",
       "label": "卡牌",
-      "description": "逐张选择小型、中型和大型卡；沿用游戏原生附魔。"
+      "description": "逐张切换卡图，沿用游戏原生附魔。选「本次更新」查看 30 张新绘卡图。"
     },
     {
       "id": "heroes",
       "label": "英雄",
-      "description": "全部 176 套皮肤逐套选择，头像和立绘同步切换。全部绘制完成。"
+      "description": "183 套皮肤，头像与立绘同步切换。选「本次更新」查看新增的 7 套。"
     },
     {
       "id": "events",
@@ -809,14 +809,15 @@
       "english": "Focused Core",
       "size": "Medium",
       "available": true,
-      "reason": "",
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
       "parts": [
         {
           "label": "卡图",
           "original": "bbc818e038e888120f48029b.webp",
           "pig": "4c4efad655c3a0a79a839ba5.webp"
         }
-      ]
+      ],
+      "updatedIn": "1.3.0"
     },
     {
       "id": "cards:d50bb808-14f8-4554-950d-d0630899ba85",
@@ -21203,6 +21204,23 @@
       ]
     },
     {
+      "id": "cards:e6f12eee-31a5-4295-a4fc-702446d0c46e",
+      "module": "cards",
+      "label": "皮普的重掷代币",
+      "english": "Pip's Reroll Token",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为指定来源生成。外观开关不会改变获取条件。",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "f1908e896e519db31f6dadd9.webp",
+          "pig": "fd1e2a2f64cad475ca13cef6.webp"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
       "id": "cards:4889700a-9a3b-4edc-bccb-b2c5b849d917",
       "module": "cards",
       "label": "重掷代币",
@@ -21529,7 +21547,7 @@
       "english": "Tiny Cutlass",
       "size": "Small",
       "available": true,
-      "reason": "",
+      "reason": "保留旧版卡图和开关。21.0 客户端的物品清单中没有这张卡。",
       "parts": [
         {
           "label": "卡图",
@@ -32933,6 +32951,641 @@
           "pig": "b8f4b7eaf345a9937794559f.webp"
         }
       ]
+    },
+    {
+      "id": "cards:00bc52ff-cb37-4d7c-8526-bfa77d6fe4dc",
+      "module": "cards",
+      "label": "和弦轰击枪",
+      "english": "Chord Blaster",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "ea910b79a3efc1c6f92b6337.webp",
+          "pig": "9dc1b03efadd827f4a342583.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:01258ae8-c8d0-49c8-83e3-05b561ea4641",
+      "module": "cards",
+      "label": "漂流瓶",
+      "english": "Bottled Message",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "ae2c910ffe689ea8659ebae9.webp",
+          "pig": "77eef97e053c6d607f478dfd.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:03210fbb-e1cf-446e-9404-9e8d769c271a",
+      "module": "cards",
+      "label": "腐蚀弹",
+      "english": "Caustic Rounds",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "a0ceab25eb0f5b1a6de33ea5.webp",
+          "pig": "8363691e75dd5acd0de02881.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:04fdd7b3-71a6-498b-908b-6b62d73c9c61",
+      "module": "cards",
+      "label": "隔离舱",
+      "english": "Isolation Chamber",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "782c8ef05a1f7686f973bebf.webp",
+          "pig": "98cefa6ee7801cf44ec0951c.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:0896cf5a-2c7e-48dd-b567-2a5bce53213b",
+      "module": "cards",
+      "label": "迪斯科球轰击枪",
+      "english": "Disco Ball Blaster",
+      "size": "Medium",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "2732c4855c8bd03459e764c1.webp",
+          "pig": "6cdefaaa349498101e74eb94.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:10371abc-b9e7-4c7f-9b4c-e30ee1036283",
+      "module": "cards",
+      "label": "高级蓝色小圆猪",
+      "english": "Premium Blue Piggles",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为指定来源生成。外观开关不会改变获取条件。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "7e25ed0118f86161dfcf7ac4.webp",
+          "pig": "e2f3f17f0392f973fe84bd40.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:15c50196-eef8-4dec-be5b-b974cf19bf0e",
+      "module": "cards",
+      "label": "黄金门票",
+      "english": "Golden Ticket",
+      "size": "Medium",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "57d595642a47d27de6e32a5f.webp",
+          "pig": "9f98c5a44bc455cbc3dd08cc.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:36cfce00-232f-459d-bf16-9245d2726559",
+      "module": "cards",
+      "label": "龙蛋 01",
+      "english": "Dragon Egg 01",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "f205a7711dda0bb773798ae4.webp",
+          "pig": "2edcf73d8413d053154d554f.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:4cafba1c-919e-4625-b489-e127ada0806c",
+      "module": "cards",
+      "label": "花束",
+      "english": "Bouquet",
+      "size": "Medium",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "02d5f234879dd4335ebc82b9.webp",
+          "pig": "4adfc71524399994b099f672.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:4db79a3e-149d-4646-ae87-5d3916b38820",
+      "module": "cards",
+      "label": "地图",
+      "english": "Map",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "6b9ef7801de0d9be213b375d.webp",
+          "pig": "189bd0246b23b1a943ebc145.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:4e5ee05f-6b9f-446d-ae42-f2258e15173f",
+      "module": "cards",
+      "label": "肉丸",
+      "english": "Meatball",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "60f01bebea5b155225c080fb.webp",
+          "pig": "a69ab83ed6970cf8309a9d23.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:5cd5d671-c0a4-4418-b56a-8a8571f51109",
+      "module": "cards",
+      "label": "眼罩",
+      "english": "Eye Patch",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "73b15551f3ec98283c1beb8c.webp",
+          "pig": "b36188e395e4e084f7cd482b.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:62ab9c61-36e6-482e-b868-37918739ac8c",
+      "module": "cards",
+      "label": "润滑油",
+      "english": "Slick Oil",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "e5ac53753717b8f3173b6add.webp",
+          "pig": "21081fb81c99523d78c9fbe9.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:741bf41b-a6d6-400e-95b1-d387cf9fa79a",
+      "module": "cards",
+      "label": "怒火挂坠",
+      "english": "Rage Locket",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "fe088cecedbd24150a0c5c18.webp",
+          "pig": "fa045f290839ce5b6173a75a.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:7519b64a-ed85-420a-86d6-7a2036d525d1",
+      "module": "cards",
+      "label": "商人执照",
+      "english": "Merchant's License",
+      "size": "Medium",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "45d33592272ffad432a0b54a.webp",
+          "pig": "27057c8199294d70d39ec11f.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:76d69f46-af25-4242-931d-03491f51e182",
+      "module": "cards",
+      "label": "钥匙",
+      "english": "Key",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "b265ea07815cb4081e7eb005.webp",
+          "pig": "c4ea0635771cf1138c3b8383.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:806bd76d-ca37-4836-9af5-42cad221e0ef",
+      "module": "cards",
+      "label": "拨片",
+      "english": "Pick",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "8c8754697b70b3508f81cb65.webp",
+          "pig": "e957ccd7d5c821be143c7d9d.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:86f3d6f1-9822-4e05-93d8-097fab061c7d",
+      "module": "cards",
+      "label": "蔓越莓松饼",
+      "english": "Cranberry Muffin",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为指定来源生成。外观开关不会改变获取条件。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "079ffbc2d02e20f7b26924c6.webp",
+          "pig": "76f38a034a88783fc17203d7.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:a659f7a8-09bd-4fb0-b5dc-ad82cf868d4e",
+      "module": "cards",
+      "label": "龙蛋 02",
+      "english": "Dragon Egg 02",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "356f7f29422ddfe48e5cd0c3.webp",
+          "pig": "c015c6ce73c343ed9f2cf510.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:a66ddd7d-a78c-431c-a104-794a7af54cf3",
+      "module": "cards",
+      "label": "蔓越莓",
+      "english": "Cranberries",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "3026bd47422d9ff6f5634b52.webp",
+          "pig": "cd38ab776c717916bd2185b9.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:a6e30764-5421-4972-a343-4c98a5c3b164",
+      "module": "cards",
+      "label": "效果器踏板",
+      "english": "Pedal",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "4228e374a45075f401d0180c.webp",
+          "pig": "6b56be31c3f50c14524f2926.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:b52a9cf7-9758-41f4-b811-c4578cf4aebd",
+      "module": "cards",
+      "label": "阴极管",
+      "english": "Cathode Tube",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "05ea893ab9ddd50d933e12aa.webp",
+          "pig": "db65e3d355246e7037393b92.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:bc32d1ac-2c05-4cb3-b573-a4809c29dee5",
+      "module": "cards",
+      "label": "纹身枪",
+      "english": "Tattoo Gun",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "b82eb1cf05021563a7a4fd74.webp",
+          "pig": "88aa4b1ad6e7a987d44005cb.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:eaa1746b-602b-46b5-906c-e9b57ec79f6c",
+      "module": "cards",
+      "label": "迪吉里杜管",
+      "english": "Didgeridoo",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "2d87e0c1873eb10a37249d0b.webp",
+          "pig": "19a2d585249b06370ca44e40.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:efe267d1-7e6a-4a37-a962-deb4bf93637e",
+      "module": "cards",
+      "label": "巨龙之舌",
+      "english": "Dragon's Tongue",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "69e6c3d2e46065eb5ab0c57b.webp",
+          "pig": "239079dcac273bbd1547e20c.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:f23cb5c2-b8da-476a-85b8-262af07b29ed",
+      "module": "cards",
+      "label": "贾巴利冰封星球",
+      "english": "Jabalian Ice Planet",
+      "size": "Small",
+      "available": true,
+      "reason": "",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "4c63923f6faa67321d91d2cf.webp",
+          "pig": "0944de457b826bf01183d0e0.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:f3dfa7bb-6ad3-4aba-bd81-7b1237cee812",
+      "module": "cards",
+      "label": "黄金门票",
+      "english": "Golden Ticket",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "78ff82995f80a469cf4b0b61.webp",
+          "pig": "34045f31ab4c80d571d10562.webp"
+        }
+      ]
+    },
+    {
+      "id": "cards:f4ac1791-0a9f-4619-a7b8-1b8e6778772c",
+      "module": "cards",
+      "label": "红包",
+      "english": "Red Envelope",
+      "size": "Small",
+      "available": true,
+      "reason": "游戏 21.0 将此物品标记为不参与常规生成。可在这里预览，启用外观不会让它出现在对局中。",
+      "updatedIn": "1.3.0",
+      "parts": [
+        {
+          "label": "卡图",
+          "original": "a342c7e80881ed04e7c9203c.webp",
+          "pig": "f8ac4ec01a7c6428b39a5b8d.webp"
+        }
+      ]
+    },
+    {
+      "id": "heroes:Skin_PYG_14a",
+      "module": "heroes",
+      "label": "甜蜜十四行诗皮格马利翁",
+      "english": "Sweet Sonnet Pygmalien / Skin_PYG_14a",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "eea325167f08a89345a8a08b.webp",
+          "pig": "c26473cbcfbf4a7108297b83.webp"
+        },
+        {
+          "label": "全身",
+          "original": "dfd9f73861b571644d9b0a67.webp",
+          "pig": "b173cb1c5df6a17033817b9d.webp"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_STE_23a",
+      "module": "heroes",
+      "label": "奠基人斯黛尔",
+      "english": "Founder Stelle / Skin_STE_23a",
+      "size": "",
+      "available": true,
+      "reason": "客户端商店只提供半身参考。猪化立绘沿用原服饰与姿势，补绘了下半身。",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "fd2eb2d1f7db404acaad8b0d.webp",
+          "pig": "2bec4a99d368ea8a77e5d748.webp"
+        },
+        {
+          "label": "全身",
+          "original": "c5eaf09467569002f91a3c08.webp",
+          "pig": "5343e16519008f50f51d270f.webp",
+          "originalLabel": "客户端商店半身参考"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_JUL_16a",
+      "module": "heroes",
+      "label": "野孩子朱尔斯",
+      "english": "Wild Child Jules / Skin_JUL_16a",
+      "size": "",
+      "available": true,
+      "reason": "",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "17840cd95c1574f27d3737d6.webp",
+          "pig": "12fbd138735aa3760df79fc4.webp"
+        },
+        {
+          "label": "全身",
+          "original": "54d742aee813278303bb2436.webp",
+          "pig": "9526efa0db2f01b83a244528.webp"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_JUL_19a",
+      "module": "heroes",
+      "label": "奠基人朱尔斯",
+      "english": "Founder Jules / Skin_JUL_19a",
+      "size": "",
+      "available": true,
+      "reason": "客户端商店只提供半身参考。猪化立绘沿用原服饰与姿势，补绘了下半身。",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "3060345f19952a094823548b.webp",
+          "pig": "5569035ced89b1d7b1e934ad.webp"
+        },
+        {
+          "label": "全身",
+          "original": "07a29af51a889d4102eda692.webp",
+          "pig": "4d8cd6bacecc4d825a671488.webp",
+          "originalLabel": "客户端商店半身参考"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_MAK_22a",
+      "module": "heroes",
+      "label": "奠基人马克",
+      "english": "Founder Mak / Skin_MAK_22a",
+      "size": "",
+      "available": true,
+      "reason": "客户端商店只提供半身参考。猪化立绘沿用原服饰与姿势，补绘了下半身。",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "56dea1c1ea49106f920c994c.webp",
+          "pig": "27e43c699208fa870c9f6794.webp"
+        },
+        {
+          "label": "全身",
+          "original": "49ea15d4413b99f95a65f97a.webp",
+          "pig": "e1164d49cc153b89ee496901.webp",
+          "originalLabel": "客户端商店半身参考"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_KAR_05a",
+      "module": "heroes",
+      "label": "奠基人卡诺克",
+      "english": "Founder Karnok / Skin_KAR_05a",
+      "size": "",
+      "available": true,
+      "reason": "客户端商店只提供半身参考。猪化立绘沿用原服饰与姿势，补绘了下半身。",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "6dced847f3afb83113d48444.webp",
+          "pig": "d7de1031f0b8f6e2b9e09014.webp"
+        },
+        {
+          "label": "全身",
+          "original": "821d5c3c7206a156fcab89b4.webp",
+          "pig": "604b91a97053d2db9b818f04.webp",
+          "originalLabel": "客户端商店半身参考"
+        }
+      ],
+      "updatedIn": "1.3.0"
+    },
+    {
+      "id": "heroes:Skin_DRA_03a",
+      "module": "heroes",
+      "label": "奠基人双龙",
+      "english": "Founder Dragons / Skin_DRA_03a",
+      "size": "",
+      "available": true,
+      "reason": "客户端商店只提供半身参考。猪化立绘沿用原服饰与姿势，补绘了下半身。",
+      "parts": [
+        {
+          "label": "头像",
+          "original": "471d6e22f489352d29cc1cc3.webp",
+          "pig": "2b6e58d715b035e6f94e1067.webp"
+        },
+        {
+          "label": "全身",
+          "original": "a2d1edb72849745812224314.webp",
+          "pig": "0ad7d61d6afb2199a119fdf8.webp",
+          "originalLabel": "客户端商店半身参考"
+        }
+      ],
+      "updatedIn": "1.3.0"
     }
   ]
 }

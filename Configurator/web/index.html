@@ -3,7 +3,7 @@
 <body>
 <aside class="sidebar"><div class="brand"><img class="brand-logo" src="dazhuzha-logo.png" alt="大猪扎"><small>THE BAZAAR · 猪化 MOD</small></div>
 <div class="side-label">我的内容</div><nav id="modules" aria-label="内容模块"></nav>
-<div class="side-bottom"><p>搭配属于你的猪猪世界</p><button id="allPig">全部使用猪化</button><button id="allOriginal">全部使用原版</button><div class="version">本地配置器 · v1.2.0<br>无需联网 · 无需 Python</div></div></aside>
+<div class="side-bottom"><p>搭配属于你的猪猪世界</p><button id="allPig">全部使用猪化</button><button id="allOriginal">全部使用原版</button><div class="version">本地配置器 · v1.3.0<br>无需联网 · 无需 Python</div></div></aside>
 <main>
 <header><div class="breadcrumb">大猪扎 Mod 整合包 <span>/</span> 内容配置</div><div class="header-actions"><button id="import">导入方案</button><button id="export">导出方案</button><button id="quit" class="text-button">退出</button></div></header>
 <section class="intro"><div><div class="eyebrow">让冒险多一点可爱</div><h1>欢迎来到大猪扎。</h1><p>从整个模块到每一张卡牌，选择喜欢的猪化内容。</p></div><div class="summary"><strong id="effectiveCount">—</strong><span>项猪化内容已选择</span><small id="summaryNote">正在读取配置…</small></div></section>
@@ -11,7 +11,7 @@
 <section class="library">
 <div class="section-head"><div><h2 id="moduleTitle">卡牌</h2><p id="moduleDescription"></p></div><label class="module-toggle"><span>启用此模块</span><input id="moduleEnabled" type="checkbox" role="switch"><span class="switch"></span></label></div>
 <div id="moduleOff" class="notice" hidden>此模块已关闭，游戏将显示原版。下方单项选择仍会保留。</div>
-<div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索卡名、英文名或 ID" aria-label="搜索内容"><kbd>/</kbd></label><select id="size" aria-label="卡牌尺寸"><option value="">全部尺寸</option><option value="Small">小型卡</option><option value="Medium">中型卡</option><option value="Large">大型卡</option></select><select id="status" aria-label="选择状态"><option value="">全部状态</option><option value="pig">已选猪化</option><option value="original">已选原版</option><option value="locked">暂未开放</option></select><select id="view" aria-label="缩略图版本"><option value="pig">查看猪化图</option><option value="original">查看原图</option></select></div>
+<div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="搜索卡名、英文名或 ID" aria-label="搜索内容"><kbd>/</kbd></label><select id="size" aria-label="卡牌尺寸"><option value="">全部尺寸</option><option value="Small">小型卡</option><option value="Medium">中型卡</option><option value="Large">大型卡</option></select><select id="status" aria-label="状态与更新筛选"><option value="">全部状态</option><option id="updated" value="updated">本次更新</option><option value="pig">已选猪化</option><option value="original">已选原版</option><option value="locked">暂未开放</option></select><select id="view" aria-label="缩略图版本"><option value="pig">查看猪化图</option><option value="original">查看原图</option></select></div>
 <div class="selection-bar"><span id="resultCount"></span><div><span>筛选结果：</span><button id="enableFiltered">全部猪化</button><button id="disableFiltered">全部原版</button></div></div>
 <div id="grid" class="grid" aria-live="polite"></div><div id="empty" class="empty" hidden>没有找到匹配内容。试试更短的名字，或清除筛选。</div>
 <div class="pagination"><button id="prev">← 上一页</button><span id="pageInfo"></span><button id="next">下一页 →</button></div>
